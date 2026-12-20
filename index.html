@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Komal Adhikari</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
 
     <style>
          :root {
@@ -309,7 +306,7 @@
             background: rgba(2, 6, 23, 0.58);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-
+        
         .mini-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 16px 36px rgba(9, 47, 99, 0.14);
@@ -650,6 +647,112 @@
             text-transform: uppercase;
         }
         
+        .section-shell.logo-carousel-shell {
+            position: relative;
+            padding: 38px 20px 20px;
+            overflow: hidden;
+            border: 1px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(110deg, rgba(11, 94, 215, 0.24), rgba(11, 94, 215, 0.24)) border-box;
+            box-shadow: 0 14px 36px rgba(11, 43, 82, 0.1);
+        }
+        
+        .logo-carousel-toggle {
+            position: absolute;
+            top: 10px;
+            right: 16px;
+            z-index: 2;
+            padding: 5px 10px;
+            border: 1px solid rgba(11, 94, 215, 0.18);
+            border-radius: 999px;
+            background: #fff;
+            color: #344258;
+            cursor: pointer;
+            font: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        
+        .logo-carousel-toggle:focus-visible,
+        .logo-carousel-viewport:focus-visible {
+            outline: 2px solid #0b5ed7;
+            outline-offset: 3px;
+        }
+        
+        .logo-carousel-viewport {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+        
+        .logo-carousel-track {
+            display: flex;
+            width: max-content;
+        }
+        
+        .logo-carousel-track.is-looping {
+            animation: logoCarouselRight 42s linear infinite;
+        }
+        
+        .logo-carousel-shell:hover .logo-carousel-track,
+        .logo-carousel-shell:focus-within .logo-carousel-track,
+        .logo-carousel-shell.is-paused .logo-carousel-track {
+            animation-play-state: paused;
+        }
+        
+        .logo-carousel-set {
+            display: flex;
+            flex: 0 0 auto;
+            gap: clamp(12px, 1.5vw, 18px);
+            padding: 8px 18px 8px 0;
+        }
+        
+        .logo-marquee-slot {
+            position: relative;
+            display: grid;
+            flex: 0 0 clamp(112px, 12.4vw, 150px);
+            place-items: center;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border: 1px solid rgba(11, 94, 215, 0.12);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fff, #f8faff);
+            color: #64748b;
+            box-shadow: 0 8px 20px rgba(11, 43, 82, 0.06);
+            text-align: center;
+        }
+        
+        .logo-slot-placeholder {
+            max-width: 90%;
+            font-size: 0.78rem;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+        
+        .logo-marquee-slot.has-admin-logo .logo-slot-placeholder {
+            display: none;
+        }
+        
+        .logo-marquee-slot .portfolio-user-photo.logo-user-photo {
+            position: absolute;
+            inset: 12px;
+            z-index: 1;
+            width: calc(100% - 24px);
+            height: calc(100% - 24px);
+            max-height: none;
+            margin: 0;
+            border-radius: 0;
+            object-fit: contain;
+        }
+        
+        @keyframes logoCarouselRight {
+            from {
+                transform: translateX(-50%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+        
         @keyframes growJourneyLine {
             from {
                 transform: scaleY(0);
@@ -697,10 +800,61 @@
         
         .site-footer {
             width: min(1200px, 100%);
+            display: grid;
+            gap: 20px;
+            padding: 30px clamp(18px, 4vw, 40px);
+            border: 1px solid rgba(11, 94, 215, 0.14);
+            border-radius: 24px;
+            background: linear-gradient(125deg, #f8fbff, #fff4f4);
+            box-shadow: 0 16px 38px rgba(9, 47, 99, 0.08);
+            color: #334155;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .footer-brand {
+            color: var(--theme-blue-dark);
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            padding: 9px 14px;
+            border: 1px solid rgba(11, 94, 215, 0.18);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--theme-blue-dark);
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            transform: translateY(-2px);
+            border-color: var(--theme-red);
+            color: var(--theme-red);
+        }
+
+        .footer-copyright {
+            margin: 0;
+            padding-top: 16px;
+            border-top: 1px solid rgba(11, 94, 215, 0.12);
+            color: #64748b;
+            font-size: 0.85rem;
             text-align: center;
-            color: #94a3b8;
-            padding: 20px;
-            border-top: 1px solid rgba(191, 219, 254, 0.2);
         }
         
         .about-card {
@@ -730,76 +884,26 @@
             content: '';
             position: absolute;
             inset: 0;
+            z-index: 1;
             background: radial-gradient(circle at center, rgba(96, 165, 250, 0.1), transparent 62%);
             pointer-events: none;
         }
-        
-        .profile-3d {
-            width: min(360px, 82%);
-            aspect-ratio: 1/1;
+
+        .profile-foreground-image {
             position: relative;
-            border-radius: 50%;
-            transform-style: preserve-3d;
-            animation: avatarFloat 5s ease-in-out infinite;
-            filter: drop-shadow(0 0 36px rgba(59, 130, 246, 0.55));
+            z-index: 2;
+            display: block;
+            width: min(78%, 360px);
+            height: clamp(180px, 32vw, 360px);
+            border: 5px solid rgba(255, 255, 255, 0.9);
+            border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(2, 6, 23, 0.28);
+            object-fit: cover;
+            object-position: center;
         }
-        
-        .profile-3d::before,
-        .profile-3d::after {
-            content: '';
-            position: absolute;
-            inset: -14px;
-            border-radius: 50%;
-            border: 2px solid transparent;
-            pointer-events: none;
-        }
-        
-        .profile-3d::before {
-            border-top-color: rgba(56, 189, 248, 0.95);
-            border-right-color: rgba(59, 130, 246, 0.88);
-            animation: spinRing 4s linear infinite;
-            box-shadow: 0 0 22px rgba(59, 130, 246, 0.65);
-        }
-        
-        .profile-3d::after {
-            inset: -24px;
-            border-left-color: rgba(125, 211, 252, 0.75);
-            border-bottom-color: rgba(14, 165, 233, 0.75);
-            animation: spinRingReverse 7s linear infinite;
-            opacity: 0.9;
-        }
-        
-        .profile-core {
-            position: absolute;
-            inset: 12px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: radial-gradient(circle at 35% 25%, #4d9aff, #0b5ed7 48%, #073b8f 100%);
-            border: 3px solid rgba(191, 219, 254, 0.45);
-            box-shadow: inset 0 0 45px rgba(0, 0, 0, 0.25), 0 0 36px rgba(14, 165, 233, 0.45);
-            transform: rotateY(-14deg) rotateX(10deg);
-            animation: portraitTilt 6s ease-in-out infinite;
-        }
-        
-        .profile-core::before {
-            content: 'KA';
-            position: relative;
-            z-index: 1;
-            color: #eff6ff;
-            font-size: clamp(4rem, 9vw, 7rem);
-            font-weight: 900;
-            letter-spacing: 3px;
-            text-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
-        }
-        
-        .profile-core::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 50%;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.34), transparent 42%, transparent 64%, rgba(59, 130, 246, 0.22));
-            mix-blend-mode: screen;
+
+        .profile-foreground-image[hidden] {
+            display: none !important;
         }
         
         .profile-badge {
@@ -807,7 +911,7 @@
             left: 50%;
             bottom: 36px;
             transform: translateX(-50%);
-            z-index: 1;
+            z-index: 3;
             padding: 10px 14px;
             border-radius: 999px;
             background: rgba(5, 8, 22, 0.6);
@@ -816,7 +920,7 @@
             letter-spacing: 2px;
             color: #bfdbfe;
         }
-
+        
         .profile-upload-wrap {
             position: absolute;
             top: 24px;
@@ -827,7 +931,7 @@
             justify-items: start;
             gap: 6px;
         }
-
+        
         .profile-upload-input {
             position: absolute;
             width: 1px;
@@ -839,7 +943,7 @@
             white-space: nowrap;
             border: 0;
         }
-
+        
         .profile-upload-label {
             padding: 9px 16px;
             border: 1px solid rgba(11, 94, 215, 0.28);
@@ -851,13 +955,13 @@
             cursor: pointer;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-
+        
         .profile-upload-label:hover,
         .profile-upload-wrap:focus-within .profile-upload-label {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(11, 94, 215, 0.18);
         }
-
+        
         .profile-photo-status {
             max-width: 290px;
             margin: 0;
@@ -936,16 +1040,16 @@
             border: 1px solid rgba(11, 94, 215, 0.24);
             border-radius: 50%;
             background: rgba(237, 244, 255, 0.92);
-            color: #092F63;
+            color: #0b5ed7;
             text-decoration: none;
             transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
         }
         
         .social-link:hover {
             transform: translateY(-3px);
-            border-color: #FF625D;
+            border-color: #0b5ed7;
             background: #FFF0F0;
-            color: #D62839;
+            color: #0b5ed7;
         }
         
         .social-link svg {
@@ -988,7 +1092,7 @@
             text-align: center;
             transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-
+        
         .stat-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 22px 56px rgba(9, 47, 99, 0.2);
@@ -1091,6 +1195,9 @@
             .mini-card {
                 min-width: 0;
             }
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
             .hero-mini-grid,
             .stats-grid,
             .cards-grid,
@@ -1116,6 +1223,12 @@
             .journey-item::before {
                 left: -24px;
             }
+            .section-shell.logo-carousel-shell {
+                padding: 38px 14px 14px;
+            }
+            .logo-marquee-slot {
+                flex-basis: clamp(92px, 28vw, 124px);
+            }
         }
         /* Premium services-card layout */
         
@@ -1134,7 +1247,7 @@
         }
         
         #services .section-head h2 {
-            color: #092F63;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(2rem, 4vw, 3.2rem);
             letter-spacing: -1px;
@@ -1209,7 +1322,7 @@
             margin-bottom: 16px;
             border-radius: 50%;
             background: #FFE0E0;
-            color: #FF625D;
+            color: #0b5ed7;
         }
         
         #services .service-icon svg {
@@ -1230,7 +1343,7 @@
             width: 100%;
             max-width: 260px;
             margin: 0 0 12px;
-            color: #092F63;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(1.1rem, 1.6vw, 1.4rem);
             line-height: 1.25;
@@ -1252,7 +1365,7 @@
         
         #services .what-label {
             margin: 18px 0 9px;
-            color: #FF625D;
+            color: #0b5ed7;
             font-family: 'Inter', sans-serif;
             font-size: 0.72rem;
             font-weight: 700;
@@ -1268,7 +1381,7 @@
         #services .focus-box {
             border: 1px solid #F3D6D6;
             background: #FFFFFF;
-            color: #092F63;
+            color: #0b5ed7;
             padding: 6px 8px;
             border-radius: 999px;
             font-size: 0.76rem;
@@ -1284,7 +1397,7 @@
             margin-top: auto;
             border: 1.5px solid #A8A8A8;
             border-radius: 50%;
-            color: #092F63;
+            color: #0b5ed7;
             text-decoration: none;
             transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
         }
@@ -1300,8 +1413,8 @@
         }
         
         #services .service-arrow:hover {
-            background: #FF625D;
-            border-color: #FF625D;
+            background: #0b5ed7;
+            border-color: #0b5ed7;
             color: #FFFFFF;
         }
         
@@ -1319,7 +1432,7 @@
         }
         
         #services .projects-heading h3 {
-            color: #092F63;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(1.5rem, 2.5vw, 2rem);
             line-height: 1.2;
@@ -1332,7 +1445,7 @@
             height: 2px;
             margin: 14px auto 0;
             border-radius: 999px;
-            background: #FF625D;
+            background: #0b5ed7;
         }
         
         #services .projects-grid {
@@ -1354,7 +1467,7 @@
             transform: none;
             transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-
+        
         #services .project-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 46px rgba(9, 47, 99, 0.15);
@@ -1362,7 +1475,7 @@
         
         #services .project-card h4 {
             margin: 0 0 14px;
-            color: #FF625D;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(1.05rem, 1.45vw, 1.3rem);
             line-height: 1.28;
@@ -1370,7 +1483,7 @@
         
         #services .project-card .project-meta {
             margin-bottom: 18px;
-            color: #092F63;
+            color: #0b5ed7;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
             font-weight: 700;
@@ -1389,9 +1502,9 @@
             width: fit-content;
             margin: auto auto 0;
             padding: 10px 18px;
-            border: 1.5px solid #FF625D;
+            border: 1.5px solid #0b5ed7;
             border-radius: 999px;
-            color: #092F63;
+            color: #0b5ed7;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
             font-weight: 700;
@@ -1402,10 +1515,10 @@
         }
         
         #services .project-card .project-link:hover {
-            background: #FF625D;
+            background: #0b5ed7;
             color: #FFFFFF;
         }
-
+        
         @media (max-width: 900px) {
             #services .what-grid {
                 grid-template-columns: none;
@@ -1456,7 +1569,7 @@
         
         .top-nav .brand {
             justify-self: start;
-            color: #092F63;
+            color: #0b5ed7;
         }
         
         .top-nav .nav-links {
@@ -1473,7 +1586,7 @@
             align-items: center;
             border: 1px solid transparent;
             background: transparent;
-            color: #092F63;
+            color: #0b5ed7;
             border-radius: 999px;
             transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
@@ -1492,7 +1605,7 @@
             height: 42px;
             border: 0;
             background: transparent;
-            color: #092F63;
+            color: #0b5ed7;
             cursor: pointer;
         }
         
@@ -1508,7 +1621,7 @@
             border: 1px solid transparent;
             border-radius: 999px;
             background: transparent;
-            color: #092F63;
+            color: #0b5ed7;
             font-size: 1.25rem;
             cursor: pointer;
         }
@@ -1548,14 +1661,14 @@
         .top-nav .more-panel a {
             padding: 10px 12px;
             border-radius: 8px;
-            color: #092F63;
+            color: #0b5ed7;
             font-size: 0.84rem;
             text-decoration: none;
         }
         
         .top-nav .more-panel a:hover {
             background: #FFF0F0;
-            color: #D62839;
+            color: #0b5ed7;
         }
         
         @media (max-width: 900px) {
@@ -1628,6 +1741,18 @@
                 scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
             }
+            .logo-carousel-track.is-looping {
+                animation: none !important;
+            }
+            .logo-carousel-clone,
+            .logo-carousel-toggle {
+                display: none;
+            }
+            .logo-carousel-viewport {
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: thin;
+            }
         }
         /* Work Experience: minimalist two-card composition */
         
@@ -1665,7 +1790,7 @@
         }
         
         #experience .section-head h2 {
-            color: #092F63;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(2rem, 4vw, 3.2rem);
             letter-spacing: -1px;
@@ -1685,7 +1810,7 @@
             height: 2px;
             margin-top: 8px;
             border-radius: 999px;
-            background: #FF625D;
+            background: #0b5ed7;
         }
         
         #experience .cards-grid {
@@ -1705,7 +1830,7 @@
             box-shadow: 0 14px 38px rgba(9, 47, 99, 0.08);
             transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
-
+        
         #experience .experience-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 20px 46px rgba(9, 47, 99, 0.15);
@@ -1713,14 +1838,14 @@
         
         #experience .experience-card h3 {
             margin: 0 0 12px;
-            color: #092F63;
+            color: #0b5ed7;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: clamp(1.15rem, 1.6vw, 1.45rem);
             line-height: 1.25;
         }
         
         #experience .experience-meta {
-            color: #FF625D;
+            color: #0b5ed7;
             font-family: 'Inter', sans-serif;
             font-size: 0.78rem;
             font-weight: 700;
@@ -1735,13 +1860,104 @@
             font-family: 'Inter', sans-serif;
             line-height: 1.75;
         }
-
+        
         #contact .section-head {
             align-items: center;
             justify-content: center;
             flex-direction: column;
             gap: 8px;
             text-align: center;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+            scroll-margin-top: 100px;
+            padding: clamp(20px, 4vw, 32px);
+            border: 1px solid rgba(11, 94, 215, 0.14);
+            border-radius: 20px;
+            background: linear-gradient(145deg, #f8fbff, #fff);
+            box-shadow: 0 14px 34px rgba(9, 47, 99, 0.07);
+        }
+
+        .contact-form h3,
+        .contact-form > p,
+        .contact-form .form-field-full,
+        .contact-form-status {
+            grid-column: 1 / -1;
+        }
+
+        .contact-form h3 {
+            color: var(--theme-blue-dark);
+            font-size: clamp(1.25rem, 2vw, 1.65rem);
+        }
+
+        .contact-form > p {
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .contact-form label {
+            display: grid;
+            gap: 7px;
+            color: #334155;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            min-height: 46px;
+            padding: 11px 13px;
+            border: 1px solid #d5deeb;
+            border-radius: 10px;
+            background: #fff;
+            color: #111827;
+            font: inherit;
+        }
+
+        .contact-form textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--theme-blue);
+            outline: 3px solid rgba(11, 94, 215, 0.12);
+        }
+
+        .contact-form button {
+            justify-self: start;
+            min-height: 46px;
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 999px;
+            background: linear-gradient(120deg, var(--theme-blue), var(--theme-red));
+            color: #fff;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(11, 94, 215, 0.2);
+        }
+
+        .contact-form button:disabled {
+            cursor: wait;
+            opacity: 0.75;
+        }
+
+        .contact-form-status {
+            min-height: 1.4em;
+            color: #0b5ed7;
+            font-size: 0.9rem;
         }
         
         #experience .experience-progress {
@@ -1758,7 +1974,7 @@
             width: var(--progress, 72%);
             height: 100%;
             border-radius: inherit;
-            background: #FF625D;
+            background: #0b5ed7;
         }
         
         @media (max-width: 900px) {
@@ -1793,7 +2009,7 @@
             --surface-soft: rgba(234, 243, 255, 0.96);
             --line: rgba(11, 94, 215, 0.2);
             --theme-blue: #0b5ed7;
-            --theme-blue-dark: #073b8f;
+            --theme-blue-dark: #111111;
             --theme-blue-soft: #eaf3ff;
             --theme-red: #d62839;
             --theme-red-soft: #fff0f2;
@@ -1810,7 +2026,7 @@
         }
         
         body::after {
-            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(214, 40, 57, 0.1), transparent 18%);
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), rgba(11, 94, 215, 0.1), transparent 18%);
         }
         
         .binary-layer {
@@ -1834,10 +2050,6 @@
         .panel-card h3,
         .mini-card h3,
         .home-name,
-        .profile-core::before {
-            color: var(--theme-blue-dark);
-        }
-        
         .nav-links a {
             border: 0;
             background: transparent;
@@ -1861,7 +2073,7 @@
         }
         
         .hero-section::before {
-            background: radial-gradient(circle, rgba(214, 40, 57, 0.18), transparent 70%);
+            background: radial-gradient(circle, rgba(11, 94, 215, 0.18), transparent 70%);
         }
         
         .eyebrow,
@@ -1869,16 +2081,19 @@
         .stats-title,
         .what-label,
         .journey-year {
-            color: var(--theme-red);
+            color: var(--theme-blue);
         }
         
         .home-hero-title,
+        .about-tagline {
+            color: var(--theme-blue);
+        }
+
         .home-quote,
         .hero-copy p,
         .what-subtitle,
-        .journey-subtitle,
-        .about-tagline {
-            color: var(--theme-blue);
+        .journey-subtitle {
+            color: var(--theme-blue-dark);
         }
         
         .hero-copy h2.home-hero-title {
@@ -1927,7 +2142,7 @@
         .what-card,
         .subpage-block {
             border-color: rgba(11, 94, 215, 0.2);
-            background: var(--theme-blue-soft);
+            background: #ffffff;
         }
         
         .panel-card:hover,
@@ -1942,7 +2157,7 @@
         
         .what-list li::before {
             background: var(--theme-red);
-            box-shadow: 0 0 12px rgba(214, 40, 57, 0.35);
+            box-shadow: 0 0 12px rgba(11, 94, 215, 0.35);
         }
         
         .focus-box,
@@ -1962,12 +2177,12 @@
         
         .journey-progress {
             background: linear-gradient(180deg, var(--theme-red), rgba(11, 94, 215, 0.18));
-            box-shadow: 0 0 16px rgba(214, 40, 57, 0.35);
+            box-shadow: 0 0 16px rgba(11, 94, 215, 0.35);
         }
         
         .journey-item::before {
             background: var(--theme-red);
-            box-shadow: 0 0 16px rgba(214, 40, 57, 0.35);
+            box-shadow: 0 0 16px rgba(11, 94, 215, 0.35);
             border-color: #ffffff;
         }
         
@@ -1978,6 +2193,10 @@
         
         .cta p,
         .cta .btn-outline {
+            color: #ffffff;
+        }
+
+        .cta h2 {
             color: #ffffff;
         }
         
@@ -1999,27 +2218,6 @@
             background: radial-gradient(circle at 50% 28%, rgba(11, 94, 215, 0.14), rgba(234, 243, 255, 0.65) 48%, transparent 85%);
             border-color: rgba(11, 94, 215, 0.16);
         }
-
-        .profile-3d {
-            filter: drop-shadow(0 0 36px rgba(11, 94, 215, 0.28));
-        }
-        
-        .profile-3d::before {
-            border-top-color: var(--theme-red);
-            border-right-color: var(--theme-blue);
-            box-shadow: 0 0 22px rgba(214, 40, 57, 0.3);
-        }
-        
-        .profile-3d::after {
-            border-left-color: var(--theme-blue);
-            border-bottom-color: var(--theme-red);
-        }
-        
-        .profile-core {
-            background: radial-gradient(circle at 35% 25%, #4d9aff, var(--theme-blue) 48%, var(--theme-blue-dark) 100%);
-            border-color: rgba(255, 255, 255, 0.8);
-            box-shadow: inset 0 0 45px rgba(7, 59, 143, 0.25), 0 0 36px rgba(11, 94, 215, 0.25);
-        }
         
         .profile-badge {
             background: var(--theme-red);
@@ -2038,11 +2236,59 @@
         }
         
         .stat-value {
-            color: var(--theme-blue-dark);
+            color: var(--theme-blue);
             text-shadow: 0 0 18px rgba(11, 94, 215, 0.2);
         }
+
+        .top-nav .brand,
+        .top-nav .nav-links a {
+            color: var(--theme-blue);
+        }
+
+        .home-name,
+        .mini-card h3,
+        .section-head h2,
+        .panel-card h3,
+        .what-card h3 {
+            color: var(--theme-red);
+        }
+
+        #services .section-head h2,
+        #experience .section-head h2,
+        #services .projects-heading h3,
+        #services .what-card h3,
+        #services .project-card h4,
+        #experience .experience-card h3 {
+            color: var(--theme-red);
+        }
+
+        #services .project-card .project-meta,
+        #experience .experience-meta {
+            color: var(--theme-blue);
+        }
+
+        #experience .experience-card p {
+            color: #111111;
+        }
+
+        #experience .section-head::after,
+        #experience .experience-progress span {
+            background: var(--theme-red);
+        }
     </style>
-</head>
+<style id="admin-page-image-styles">
+    .admin-page-image{display:block;width:100%;max-height:280px;margin:0 0 16px;border-radius:10px;object-fit:cover}
+    .gallery-item{position:relative;background-size:cover;background-position:center}
+    .gallery-item>.admin-page-image{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;border-radius:inherit}
+    .gallery-item>strong{position:relative;z-index:1}
+    .blog-cover>.admin-page-image,.certificate-image-slot>.admin-page-image,.logo-marquee-slot>.admin-page-image{height:100%;max-height:none;margin:0;object-fit:contain}
+    .certificate-image-slot.has-admin-image .certificate-placeholder{display:none}
+    .logo-marquee-slot>.admin-page-image{position:absolute;inset:12px;z-index:1;width:calc(100% - 24px);height:calc(100% - 24px)}
+    .profile-panel::before{z-index:1}
+    .profile-panel>.admin-page-image{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-height:none;margin:0;border-radius:inherit;opacity:.32;object-fit:cover}
+    .profile-panel>.profile-foreground-image{position:relative;z-index:2;width:min(78%,360px);height:clamp(180px,32vw,360px);max-height:none;margin:0;border:5px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 20px 50px rgba(2,6,23,.28);object-fit:cover;object-position:center}
+    .profile-panel>.profile-foreground-image[hidden]{display:none!important}
+  </style></head>
 
 <body>
     <div class="scene">
@@ -2063,6 +2309,7 @@
                     <button class="more-toggle" type="button" aria-expanded="false" aria-label="Open More menu">⋯</button>
                     <div class="more-panel">
                         <a href="./research/index.html">Research</a>
+                        <a href="./certifications/index.html">Certifications</a>
                         <a href="./gallery/index.html">Gallery</a>
                         <a href="./blog/index.html">Blog</a>
                         <a href="./resume/index.html">Resume</a>
@@ -2077,29 +2324,27 @@
                 <div class="eyebrow">Home</div>
                 <h1 class="home-name">Komal Adhikari</h1>
                 <h2 class="home-hero-title">Computer Engineer | Cybersecurity Enthusiast | Technology &amp; Digital Transformation Advocate</h2>
-                <p class="home-quote">
-                    Building at the intersection of <strong>technology, cybersecurity, leadership, and digital innovation</strong> - with a vision to contribute to a secure, inclusive, and digitally empowered Nepal.
-                </p>
+                <p class="home-quote">Building at the intersection of<strong>technology, cybersecurity, leadership, and digital innovation</strong>with a vision to contribute to a secure, inclusive, and digitally empowered Nepal.</p>
                 <div class="hero-actions">
                     <a class="btn btn-primary" href="./experience/index.html">Explore My Experience</a>
                     <a class="btn btn-outline" href="./contact/index.html">Let's Connect</a>
-                    <a class="btn btn-outline" href="./projects/index.html">Discuss a Project</a>
+                    <a class="btn btn-outline" href="#contact-message-form">Discuss a Project</a>
                 </div>
             </div>
             <div class="hero-mini-grid">
-                <article class="mini-card">
+                <article class="mini-card" data-admin-original-box-id="existing:mission:0">
                     <h3>Mission</h3>
                     <p>Empower people with secure, inclusive digital tools and practical innovation.</p>
                 </article>
-                <article class="mini-card">
+                <article class="mini-card" data-admin-original-box-id="existing:mission:1">
                     <h3>Focus</h3>
                     <p>Cybersecurity, AI for social impact, policy-aligned digital transformation.</p>
                 </article>
-                <article class="mini-card">
+                <article class="mini-card" data-admin-original-box-id="existing:mission:2">
                     <h3>Approach</h3>
                     <p>Research-backed development, cross-sector collaboration, measurable outcomes.</p>
                 </article>
-                <article class="mini-card">
+                <article class="mini-card" data-admin-original-box-id="existing:mission:3">
                     <h3>Vision</h3>
                     <p>A digitally resilient Nepal led by ethical, innovative young engineers.</p>
                 </article>
@@ -2112,36 +2357,26 @@
                 <div class="about-tagline">Cybersecurity Enthusiast | Technology &amp; Digital Transformation Advocate | Computer Engineering Student</div>
                 <h1>Computer Engineer</h1>
 
-                <p>
-                    I am a Computer Engineering student with a strong passion for cybersecurity, digital transformation, technology policy, and innovation. Driven by a commitment to creating meaningful impact, I actively contribute to Nepal's evolving digital landscape through
-                    research, leadership, national-level technology initiatives, and community engagement.
-                </p>
+                <p>I am a Computer Engineering student with a strong passion for cybersecurity, digital transformation, technology policy, and innovation. Driven by a commitment to creating meaningful impact, I actively contribute to Nepal's evolving digital landscape through research, leadership, national-level technology initiatives, and community engagement.</p>
 
-                <p>
-                    My work focuses on promoting secure digital systems, advancing technology-driven solutions, and fostering collaboration between academia, industry, and government. As a student leader and technology enthusiast, I strive to inspire innovation, strengthen
-                    digital resilience, and empower the next generation of changemakers.
-                </p>
+                <p></p>
 
-                <p>
-                    I believe technology should not only solve problems—it should create opportunities, improve lives, and shape a more secure, inclusive, and digitally empowered Nepal.
-                </p>
+                <p></p>
                 <div class="social-links" aria-label="Social media profiles">
                     <a class="social-link" href="https://www.facebook.com/KomalAC12" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.8 2 10 4.2 10 6.5v2H7v4h3v9h4v-9h3l.5-4H14z"/></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.8 2 10 4.2 10 6.5v2H7v4h3v9h4v-9h3l.5-4H14z"></path></svg>
                     </a>
                     <a class="social-link" href="https://www.linkedin.com/in/komalad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 3.7A2.1 2.1 0 1 1 5.1 8a2.1 2.1 0 0 1 0-4.3zM3.3 9.5h3.6V21H3.3V9.5zm5.9 0h3.4v1.6h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.2V9.5z"/></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.1 3.7A2.1 2.1 0 1 1 5.1 8a2.1 2.1 0 0 1 0-4.3zM3.3 9.5h3.6V21H3.3V9.5zm5.9 0h3.4v1.6h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.6V21h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9.2V9.5z"></path></svg>
                     </a>
                     <a class="social-link" href="https://www.instagram.com/komal_adc" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2zm9.9 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 2h9.6A5.2 5.2 0 0 1 22 7.2v9.6a5.2 5.2 0 0 1-5.2 5.2H7.2A5.2 5.2 0 0 1 2 16.8V7.2A5.2 5.2 0 0 1 7.2 2zm0 2A3.2 3.2 0 0 0 4 7.2v9.6A3.2 3.2 0 0 0 7.2 20h9.6a3.2 3.2 0 0 0 3.2-3.2V7.2A3.2 3.2 0 0 0 16.8 4H7.2zm9.9 1.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>
                     </a>
                 </div>
             </div>
 
-            <div class="profile-panel">
-                <div class="profile-3d">
-                    <div class="profile-core" role="img" aria-label="Komal Adhikari profile image"></div>
-                </div>
+            <div class="profile-panel has-admin-image"><img class="admin-page-image" src="https://i.postimg.cc/65hVyQDv/komal-pp.png" alt="">
+                <img class="profile-foreground-image" src="https://i.postimg.cc/SRk2h6Qd/komal-pp-(1).png" alt="">
                 <div class="profile-badge">ABOUT ME</div>
             </div>
         </section>
@@ -2174,61 +2409,46 @@
         <section class="section-shell" id="journey">
             <div class="section-head">
                 <h2>My Journey</h2>
-                <span>Timeline</span>
-                <p class="journey-subtitle">From Education Initiatives to Digital Innovation</p>
+                <span>Professional Journey &amp; Leadership Timeline</span>
+                <p class="journey-subtitle">From Educational Initiatives and Student Leadership to Cybersecurity and Digital Innovation</p>
             </div>
             <div class="journey-timeline">
                 <div class="journey-progress" aria-hidden="true"></div>
 
-                <article class="panel-card journey-item" style="--step:0;">
-                    <span class="journey-year">2026 - Centre for Cyber Security and Research Center</span>
-                    <h3>Cyber Security Researcher</h3>
-                    <p>Conducting research and contributing to initiatives focused on cybersecurity, digital resilience, and responsible innovation.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:1;">
-                    <span class="journey-year">2026 - Project Samriddi – Budhanilkantha Youth Council</span>
-                    <h3>Associate Project Manager</h3>
-                    <p>Involved in planning, coordinating, and executing youth-focused projects with the Budhanilkantha Youth Council, including team coordination, youth engagement, and event management.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:2;">
-                    <span class="journey-year">2026 - Slingshot Creatives</span>
-                    <h3>IT &amp; Marketing Manager</h3>
-                    <p>Managing IT infrastructure, website development, digital marketing, social media, SEO, client coordination, and technical support.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:3;">
-                    <span class="journey-year">2025 - Trexif Incorporation</span>
-                    <h3>Security Analyst</h3>
-                    <p>Worked on security analysis and vulnerability assessment, gaining practical exposure to cybersecurity operations and digital system security.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:4;">
-                    <span class="journey-year">2024–2025 - Computer Engineering Student Society, Nepal Engineering College</span>
-                    <h3>President</h3>
-                    <p>Led the society, represented student interests, and promoted technical learning, collaboration, and professional development.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:5;">
-                    <span class="journey-year">2020–2022 - FoodScan</span>
-                    <h3>Co-Founder</h3>
-                    <p>Co-founded FoodScan and contributed to its early organizational development.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:6;">
-                    <span class="journey-year">2020–2022 - Nepal Education Network</span>
-                    <h3>Founder</h3>
-                    <p>Founded an education-focused initiative connecting students with academic resources and accessible information.</p>
-                </article>
+                
 
-                <article class="panel-card journey-item" style="--step:7;">
-                    <span class="journey-year">2019–2022 - NEB Result &amp; News</span>
-                    <h3>Co-Founder &amp; Administrator</h3>
-                    <p>Co-founded and managed an education information platform, coordinating content and community engagement.</p>
-                </article>
-            </div>
+                
+            <article class="panel-card journey-item" data-admin-added-box="added:1f85f1754276811758bd1414" data-journey-date="2026–2027" style="--step:0;"><h3>2026–2027 – Russia Nepal Youth Club</h3><span class="journey-year">Member, Russia Nepal Youth Club (RNUC)</span></article><article class="panel-card journey-item" data-admin-added-box="added:0dd5128849887dc09cb44f65" data-journey-date="2026" style="--step:1;"><h3>2026 – Brickybyte Engineering and Technology</h3><span class="journey-year">Founder, Brickybyte Engineering and Technology</span></article><article class="panel-card journey-item" data-admin-added-box="added:4774b41f7c33245f6e492a1a" data-journey-date="2026" style="--step:2;"><h3>2026 – Centre for Cyber Security and Research Center</h3><span class="journey-year">Cyber Security Researcher</span></article><article class="panel-card journey-item" data-admin-added-box="added:d4ad24ccd3d398a76492161c" data-journey-date="2026" style="--step:3;"><h3>2026 – Project Samriddhi, Budhanilkantha Youth Council</h3><span class="journey-year">Associate Project Manager</span></article><article class="panel-card journey-item" data-admin-added-box="added:b82c6bcd96e7d4cd228c5ee7" data-journey-date="2026" style="--step:4;"><h3>2026 – Slingshot Creatives</h3><span class="journey-year">IT &amp; Marketing Manager</span></article><article class="panel-card journey-item" data-admin-added-box="added:12e98a806c3277ab04b53b19" data-journey-date="2025–2026" style="--step:5;"><h3>2025–2026 – Ministry of Communication and Information Technology, Minister's Secretariat</h3><span class="journey-year">Associate IT</span></article><article class="panel-card journey-item" data-admin-added-box="added:54ed82369afc7bd907b8ad8f" data-journey-date="2025" style="--step:6;"><h3>2025 – Trexif Incorporation</h3><span class="journey-year">Security Analyst</span></article><article class="panel-card journey-item" data-admin-added-box="added:f7ee843bea235b1d8f70b300" data-journey-date="2024–2025" style="--step:7;"><h3>2024–2025 – Computer Engineering Students' Society (CoESS)</h3><span class="journey-year">President</span></article><article class="panel-card journey-item" data-admin-added-box="added:9114ebeac01b5ee431a118b9" data-journey-date="2020–2022" style="--step:8;"><h3>2020–2022 – Nepal Education Network</h3><span class="journey-year">Founder</span></article><article class="panel-card journey-item" data-admin-added-box="added:3a87095fd8f623789df07c05" data-journey-date="2019–2022" style="--step:9;"><h3>2019–2022 – NEB Result &amp; News</h3><span class="journey-year">Co-Founder &amp; Administrator</span></article></div>
         </section>
+
+        <div class="section-shell logo-carousel-shell" id="logo-carousel" role="region" aria-label="Logo carousel">
+            <button class="logo-carousel-toggle" type="button" aria-label="Pause logo scrolling" aria-pressed="false" data-admin-ignore="true">Pause</button>
+            <div class="logo-carousel-viewport" role="group" aria-label="Seven square logo slots scrolling from left to right" tabindex="0">
+                <div class="logo-carousel-track">
+                    <div class="logo-carousel-set">
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="1" data-admin-original-box-id="existing:logos:0"><img class="admin-page-image" src="https://i.postimg.cc/QdDw1V4s/nec-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 1</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="2" data-admin-original-box-id="existing:logos:1"><img class="admin-page-image" src="https://i.postimg.cc/Dw7pmH0G/csri-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 2</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="3" data-admin-original-box-id="existing:logos:2"><img class="admin-page-image" src="https://i.postimg.cc/0ytnjNhC/slingshot-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 3</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="4" data-admin-original-box-id="existing:logos:3"><img class="admin-page-image" src="https://i.postimg.cc/RV4LTfB8/traxif-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 4</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="5" data-admin-original-box-id="existing:logos:4"><img class="admin-page-image" src="https://i.postimg.cc/9f792F2d/brickybyte-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 5</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="6" data-admin-original-box-id="existing:logos:5"><img class="admin-page-image" src="https://i.postimg.cc/SRD2dnLX/wrc-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 6</span></div>
+                        <div class="logo-marquee-slot has-admin-image has-admin-logo" data-logo-slot="7" data-admin-original-box-id="existing:logos:6"><img class="admin-page-image" src="https://i.postimg.cc/tCJYyCtF/NRYC-logo.jpg" alt=""><span class="logo-slot-placeholder">Logo 7</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <section class="section-shell" id="services">
             <div class="section-head">
@@ -2322,32 +2542,32 @@
                     <h3>Projects &amp; Initiatives</h3>
                 </div>
                 <div class="projects-grid">
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:0">
                         <h4>Cyber Security Symposium 2025</h4>
                         <div class="project-meta">Program Coordinator | Cybersecurity · National-Level Conference</div>
                         <a class="project-link" href="./projects/index.html#symposium-2025">Learn More</a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:1">
                         <h4>NEC Ingenium 2025</h4>
                         <div class="project-meta">Program Coordinator | Technology · Innovation · Student Engagement</div>
                         <a class="project-link" href="./projects/index.html#ingenium-2025">Learn More</a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:2">
                         <h4>Cyber Security Symposium 2026</h4>
                         <div class="project-meta">Program Coordinator | Cybersecurity · Technology Policy · Digital Transformation</div>
                         <a class="project-link" href="./projects/index.html#symposium-2026">Learn More</a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:3">
                         <h4>TechSprint Hackathon 2026 – Code for Digital Nepal</h4>
                         <div class="project-meta">Program Coordinator | Hackathon · Innovation · Cybersecurity</div>
                         <a class="project-link" href="./projects/index.html#techsprint-2026">Learn More</a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:4">
                         <h4>Municipal AI Governance Conference 2026</h4>
                         <div class="project-meta">Technical Expert – Representing CSRI Nepal | Budhanilkantha Municipality | Artificial Intelligence · Public Policy · Digital Governance</div>
                         <a class="project-link" href="./projects/index.html#municipal-ai-2026">Learn More</a>
                     </article>
-                    <article class="project-card">
+                    <article class="project-card" data-admin-original-box-id="existing:initiatives:5">
                         <h4>Asia Pacific Regional Internet Governance Forum (APrIGF) 2026</h4>
                         <div class="project-meta">Drafting Committee Member &amp; Organizing Committee Member | Internet Governance · Digital Policy · Regional Cooperation</div>
                         <a class="project-link" href="./projects/index.html#aprigf-2026">Learn More</a>
@@ -2506,12 +2726,12 @@
                 <span>Professional Experience &amp; Career Journey</span>
             </div>
             <div class="cards-grid">
-                <article class="experience-card">
+                <article class="experience-card" data-admin-original-box-id="existing:experience:0">
                     <h3>Cyber Security Researcher</h3>
                     <span class="experience-meta">Centre for Cyber Security and Research Center · 2026</span>
                     <p>Contributing to cybersecurity research, digital security initiatives, and technical activities focused on awareness, digital resilience, and responsible technology practices.</p>
                 </article>
-                <article class="experience-card">
+                <article class="experience-card" data-admin-original-box-id="existing:experience:1">
                     <h3>Associate Project Manager</h3>
                     <span class="experience-meta">Project Samriddi – Budhanilkantha Youth Council · 2026</span>
                     <p>Supporting youth-focused project planning, team coordination, participant engagement, event management, and effective project execution.</p>
@@ -2526,23 +2746,39 @@
                 <span>Reach Out</span>
             </div>
             <div class="contact-grid">
-                <article class="panel-card contact-item">
+                <article class="panel-card contact-item" data-admin-original-box-id="existing:contact:0">
                     <strong>Professional Contact</strong>
                     <p>I am open to connecting with technology professionals, researchers, organizations, and innovators about cybersecurity, digital transformation, research, and collaborative opportunities.</p>
                 </article>
-                <article class="panel-card contact-item">
+                <article class="panel-card contact-item" data-admin-original-box-id="existing:contact:1">
                     <strong>Email Address</strong>
                     <p><a href="mailto:thekomalad@gmail.com">thekomalad@gmail.com</a></p>
                 </article>
-                <article class="panel-card contact-item">
+                <article class="panel-card contact-item" data-admin-original-box-id="existing:contact:2">
                     <strong>Phone Number</strong>
-                    <p><a href="tel:+9779767556022">+977-9767556022</a></p>
+                    <p><a href="https://wa.me/9779767556022" target="_blank" rel="noopener noreferrer">+977-9767556022</a></p>
                 </article>
-                <article class="panel-card contact-item">
+                <article class="panel-card contact-item" data-admin-original-box-id="existing:contact:3">
                     <strong>Location</strong>
                     <p>Machapokhari, Kathmandu, Nepal</p>
                 </article>
             </div>
+            <form class="contact-form" id="contact-message-form" action="https://docs.google.com/forms/d/e/1FAIpQLScFcFaPNNdwHcQMx4Rnu-YZhqUo_yAtKZr3bmJCGxnK670siQ/formResponse" method="post" target="_blank">
+                <h3>Send a message</h3>
+                <p>Tell me a little about your idea or opportunity, and I’ll get back to you.</p>
+                <label>Full Name<input type="text" id="fullName" name="entry.1013063164" autocomplete="name" required="">
+                </label>
+                <label>Email Address<input type="email" id="email" name="entry.754373611" autocomplete="email" required="">
+                </label>
+                <label>Subject<input type="text" id="subject" name="entry.1840258828" required="">
+                </label>
+                <label>Organization (Optional)<input type="text" id="organization" name="entry.1155731879" autocomplete="organization">
+                </label>
+                <label class="form-field-full">Message<textarea id="message" name="entry.1020964693" rows="6" required=""></textarea>
+                </label>
+                <button type="submit">Send Message<span aria-hidden="true">→</span></button>
+                <p class="contact-form-status" role="status" aria-live="polite"></p>
+            </form>
         </section>
 
         <section class="cta" id="call-to-action">
@@ -2550,14 +2786,20 @@
             <p>Have an Idea? Let's Make It Happen. I believe meaningful innovation begins with conversations and grows through collaboration.</p>
             <div class="hero-actions" style="justify-content: center;">
                 <a class="btn btn-primary" href="mailto:thekomalad@gmail.com">Email Me</a>
-                <a class="btn btn-outline" href="tel:+9779767556022">Call Me</a>
+                <a class="btn btn-outline" href="https://wa.me/9779767556022" target="_blank" rel="noopener noreferrer">Call Me</a>
                 <a class="btn btn-outline" href="#experience">Explore My Experience</a>
             </div>
         </section>
 
         <footer class="site-footer" id="footer">
-            <p><a href="mailto:thekomalad@gmail.com">Email Me</a> | <a href="tel:+9779767556022">Call Me</a> | <a href="./index.html">Visit My Website</a></p>
-            <p>&copy; 2026 Komal Adhikari. All Rights Reserved.</p>
+            <div class="footer-content">
+                <p class="footer-brand">KOMAL ADHIKARI</p>
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="https://wa.me/9779767556022" target="_blank" rel="noopener noreferrer">WhatsApp Me</a>
+                    <a href="#about">Back to Top ↑</a>
+                </nav>
+            </div>
+            <p class="footer-copyright">© 2026 Komal Adhikari. All Rights Reserved.</p>
         </footer>
     </main>
 
@@ -2863,6 +3105,28 @@
             start();
         }
 
+        function setupLogoCarousel() {
+            const carousel = document.querySelector('#logo-carousel');
+            const track = carousel?.querySelector('.logo-carousel-track');
+            const originalSet = track?.querySelector('.logo-carousel-set');
+            if (!carousel || !track || !originalSet) return;
+
+            const clone = originalSet.cloneNode(true);
+            clone.classList.add('logo-carousel-clone');
+            clone.setAttribute('aria-hidden', 'true');
+            track.appendChild(clone);
+            track.classList.add('is-looping');
+
+            const toggle = carousel.querySelector('.logo-carousel-toggle');
+            toggle?.addEventListener('click', () => {
+                const paused = toggle.getAttribute('aria-pressed') !== 'true';
+                carousel.classList.toggle('is-paused', paused);
+                toggle.setAttribute('aria-pressed', String(paused));
+                toggle.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} logo scrolling`);
+                toggle.textContent = paused ? 'Resume' : 'Pause';
+            });
+        }
+
         function setupNavigation() {
             const nav = document.querySelector('.top-nav');
             const menuToggle = nav?.querySelector('.menu-toggle');
@@ -2938,9 +3202,64 @@
         animateJourney();
         animateServices();
         autoScrollServices();
+        setupLogoCarousel();
         setupNavigation();
     </script>
-    <script src="./assets/admin.js"></script>
-</body>
+    <script>
+        (async() => {
+            if (window.location.protocol === 'file:') return;
+            try {
+                const response = await fetch('/api/content/public', {
+                    cache: 'no-store'
+                });
+                if (!response.ok) return;
+                const content = await response.json();
+                const text = {
+                    eyebrow: '.about-card .eyebrow',
+                    tagline: '.about-card .about-tagline',
+                    heading: '.about-card .text-panel h1',
+                    badge: '.profile-badge'
+                };
+                Object.entries(text).forEach(([key, selector]) => {
+                    if (typeof content[key] === 'string') {
+                        const element = document.querySelector(selector);
+                        if (element) element.textContent = content[key];
+                    }
+                });
+                const paragraphs = document.querySelectorAll('.about-card .text-panel > p');
+                paragraphs.forEach((paragraph, index) => {
+                    const value = content[`paragraph${index + 1}`];
+                    if (typeof value === 'string') paragraph.textContent = value;
+                });
+                ['facebook', 'linkedin', 'instagram'].forEach(key => {
+                    if (typeof content[key] === 'string') {
+                        const label = key[0].toUpperCase() + key.slice(1);
+                        document.querySelector(`.social-link[aria-label="${label}"]`)?.setAttribute('href', content[key]);
+                    }
+                });
+                if (typeof content.pageTitle === 'string') document.title = content.pageTitle;
+                if (typeof content.metaDescription === 'string') {
+                    document.querySelector('meta[name="description"]')?.setAttribute('content', content.metaDescription);
+                }
+                if (content.photo) {
+                    let override = document.getElementById('backend-profile-style');
+                    if (!override) {
+                        override = document.createElement('style');
+                        override.id = 'backend-profile-style';
+                        document.head.appendChild(override);
+                    }
+                    override.textContent = `.profile-panel{background-image:url("${content.photo}");background-size:cover;background-position:center}.profile-panel::before{content:none!important}`;
+                }
+            } catch (error) {
+                console.warn('Backend content could not be loaded.', error);
+            }
+        })();
+    </script>
+    <script>
+        window.addEventListener('storage', event => {
+            if (event.key === 'portfolio:published' && window.top === window) window.location.reload();
+        });
+    </script>
+    <script src="./assets/contact-form.js"></script>
 
-</html>
+</body></html>

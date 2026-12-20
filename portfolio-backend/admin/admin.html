@@ -1,0 +1,1407 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Portfolio Dashboard | Komal Adhikari</title>
+    <style>
+        :root{color-scheme:light;--blue:#0b5ed7;--red:#d62839;--ink:#13233f;--muted:#5b6b86;--line:#d5e1f7;--bg:#f3f7ff;--card:#fff}
+        *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+        header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+        header h1{font-size:1.1rem;margin:0;color:var(--red)}header div{display:flex;gap:10px;align-items:center}
+        .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:24px;max-width:1600px;margin:0 auto}
+        @media(max-width:1000px){.wrap{grid-template-columns:1fr}iframe{height:65vh!important}}
+        .toolbar,.editor-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+        .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+        label{display:block;font-weight:650;margin:10px 0 5px;font-size:.88rem}
+        select,input[type=search],input[type=text],textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+        textarea{min-height:96px;resize:vertical}
+        button,.btn{font:inherit;font-weight:650;padding:10px 15px;border-radius:10px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;text-decoration:none}
+        button:disabled{opacity:.55;cursor:wait}
+        button.ghost,.btn.ghost{background:transparent;color:var(--blue)}button.danger{background:transparent;color:var(--red);border-color:var(--red)}
+        :focus-visible{outline:3px solid #0b5ed788;outline-offset:2px}
+        .hint{color:var(--muted);font-size:.82rem;margin:4px 0 8px}
+        .editor-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+        .editor-heading h2{font-size:1rem;margin:0}
+        .field-card{padding:14px 0;border-top:1px solid var(--line)}
+        .field-label{font-size:.86rem;color:var(--muted);margin:0 0 5px}
+        .image-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center}
+        .image-preview{width:88px;height:72px;object-fit:cover;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+        .image-preview[hidden]{display:none}
+        .image-manager{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}
+        .image-manager-controls{display:grid;gap:8px;min-width:0}
+        .image-manager-controls label{margin:0}
+        .image-manager-controls label input[type=text]{margin-top:5px}
+        .image-manager-controls input[type=checkbox]{width:auto;margin:0 6px 0 0}
+        .image-manager-controls input[type=file]{max-width:100%}
+        .image-upload{display:grid;gap:5px;color:var(--blue);font-size:.82rem}
+        .profile-image-manager{grid-template-columns:minmax(0,1fr)}
+        .profile-image-dropzone{position:relative;display:grid;place-items:center;min-height:260px;overflow:hidden;border:2px dashed #9bb9eb;border-radius:14px;background:linear-gradient(145deg,#f3f7ff,#e6efff);color:var(--blue);cursor:pointer;text-align:center}
+        .profile-image-dropzone:hover,.profile-image-dropzone:focus-within,.profile-image-dropzone.is-dragging{border-color:var(--blue);background:#eaf2ff}
+        .profile-image-dropzone .image-preview{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+        .profile-image-dropzone .image-preview:not([hidden]){z-index:1}
+        .profile-image-dropzone .dropzone-prompt{display:grid;gap:6px;padding:20px}
+        .profile-image-dropzone .dropzone-prompt strong{font-size:1rem}
+        .profile-image-dropzone .dropzone-prompt span{color:var(--muted);font-size:.82rem}
+        .profile-image-dropzone .image-preview:not([hidden])+.dropzone-prompt{display:none}
+        .profile-image-dropzone input[type=file]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+        @media(max-width:600px){.profile-image-dropzone{min-height:210px}}
+        .image-error{margin:0;color:var(--red);font-size:.82rem}
+        .image-error[hidden]{display:none}
+        .image-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+        .image-actions input{max-width:100%}
+        .box-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+        .box-form label{margin:0}.box-form .wide{grid-column:1/-1}
+        .box-form textarea{min-height:76px}
+        .box-form .box-image{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+        .box-form .box-image img{width:80px;height:64px;object-fit:cover;border:1px solid var(--line);border-radius:8px}
+        .box-row{padding:14px 0;border-top:1px solid var(--line)}
+        .box-row:first-child{border-top:0}
+        .box-row-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+        .box-row-head strong{overflow-wrap:anywhere}
+        .box-row .box-form{margin-top:10px}
+        .box-actions{display:flex;justify-content:flex-end;gap:8px}
+        @media(max-width:600px){.box-form{grid-template-columns:1fr}.box-form .wide{grid-column:auto}}
+        .blog-manager{display:grid;gap:16px}
+        .blog-post-list{display:grid;gap:8px}
+        .blog-post-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px}
+        .blog-post-item strong{display:block;overflow-wrap:anywhere}
+        .blog-post-item small{color:var(--muted)}
+        .blog-editor-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+        .blog-editor-fields label{margin:0}
+        .blog-editor-fields .wide{grid-column:1/-1}
+        .blog-toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+        .blog-toolbar button{min-width:38px;padding:7px 10px}
+        .blog-rich-editor{min-height:320px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff;outline-offset:1px;overflow-wrap:anywhere}
+        .blog-rich-editor:empty:before{content:attr(data-placeholder);color:var(--muted)}
+        .blog-rich-editor img{max-width:100%;height:auto}
+        .blog-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+        .blog-image-preview{width:120px;height:80px;object-fit:cover;border:1px solid var(--line);border-radius:9px}
+        .blog-image-preview[hidden],.blog-post-preview[hidden]{display:none}
+        .blog-post-preview{width:100%;height:520px;border:1px solid var(--line);border-radius:12px;background:white}
+        .external-link-url{display:block;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+        @media(max-width:600px){.blog-editor-fields{grid-template-columns:1fr}.blog-editor-fields .wide{grid-column:auto}}
+        .bar{position:sticky;bottom:0;display:flex;gap:12px;align-items:center;padding:14px 0;background:var(--bg)}
+        #msg{font-weight:650}.ok{color:#17803d}.err{color:var(--red)}
+        iframe{width:100%;height:calc(100vh - 120px);min-height:580px;border:1px solid var(--line);border-radius:14px;background:#fff}
+        .empty{color:var(--muted);padding:24px;text-align:center}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Private portfolio dashboard</h1>
+        <div><a class="btn ghost" id="openPage" href="/" target="_blank" rel="noopener">Open live page</a><button class="ghost" id="out" type="button">Sign out</button></div>
+    </header>
+    <div class="wrap">
+        <main>
+            <section class="toolbar" aria-label="Page selection">
+                <div><label for="pageSelect">Choose a page to edit</label><select id="pageSelect"></select></div>
+                <button id="savePage" type="button" disabled>Publish changes</button>
+            </section>
+            <section class="toolbar">
+                <div><label for="search">Find content</label><input id="search" type="search" placeholder="Search headings and text"></div>
+                <span id="msg" role="status" aria-live="polite">Loading…</span>
+            </section>
+            <p class="hint">Edit page content, navigation, footer links, and cards. Paste a direct HTTP(S) image URL for an instant preview, or upload a JPG, PNG, or WebP image up to 5 MB.</p>
+            <div id="headerEditor"></div>
+            <div id="footerEditor"></div>
+            <div id="blogEditor" hidden></div>
+            <div id="externalBlogEditor" hidden></div>
+            <div id="editor"></div>
+        </main>
+        <div>
+            <h2 id="previewTitle" style="margin:0 0 10px">Live preview</h2>
+            <iframe id="preview" title="Live page preview"></iframe>
+        </div>
+    </div>
+    <script>
+        const $ = selector => document.querySelector(selector);
+        const editor = $('#editor');
+        const headerEditor = $('#headerEditor');
+        const footerEditor = $('#footerEditor');
+        const blogEditor = $('#blogEditor');
+        const externalBlogEditor = $('#externalBlogEditor');
+        const message = $('#msg');
+        let currentPage;
+        let pageData;
+        const notifyFrontend = () => {
+            try {
+                localStorage.setItem('portfolio:published', String(Date.now()));
+            } catch (error) {
+                console.warn('Published changes could not notify other open pages.', error);
+            }
+        };
+        const say = (text, error) => {
+            message.textContent = text;
+            message.className = error ? 'err' : 'ok';
+        };
+        const api = async (url, options) => {
+            const response = await fetch(url, options);
+            if (response.status === 401) {
+                location.reload();
+                throw new Error('Please sign in again.');
+            }
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || 'Request failed.');
+            const method = options && options.method ? options.method.toUpperCase() : 'GET';
+            const publishedPage = method === 'PUT' && /^\/api\/pages\/[^/]+$/.test(url);
+            const sharedContent = ['POST', 'PUT', 'DELETE'].includes(method) &&
+                /^\/api\/(?:header|footer)-buttons(?:\/|$)|^\/api\/(?:blog-posts|external-blog-links)(?:\/|$)/.test(url);
+            if (publishedPage || sharedContent) {
+                notifyFrontend();
+            }
+            return result;
+        };
+        const fieldCard = (label, className) => {
+            const card = document.createElement('section');
+            card.className = `editor-card ${className || ''}`;
+            const heading = document.createElement('div');
+            heading.className = 'editor-heading';
+            const title = document.createElement('h2');
+            title.textContent = label;
+            heading.appendChild(title);
+            card.appendChild(heading);
+            return card;
+        };
+        const appendBoxField = (form, key, labelText, value, options) => {
+            const label = document.createElement('label');
+            label.className = options && options.wide ? 'wide' : '';
+            label.textContent = labelText;
+            const input = options && options.multiline ? document.createElement('textarea') : document.createElement('input');
+            if (!options || !options.multiline) input.type = 'text';
+            input.value = value || '';
+            input.dataset.boxField = key;
+            label.appendChild(input);
+            form.appendChild(label);
+            return input;
+        };
+        const makeImageManager = (image, labelText, onChange, options) => {
+            const wrap = document.createElement('div');
+            const profileImage = options && options.profileImage;
+            wrap.className = `image-manager${profileImage ? ' profile-image-manager' : ''}`;
+            const preview = document.createElement('img');
+            preview.className = 'image-preview';
+            preview.alt = image.alt || '';
+            preview.hidden = !image.src || image.visible === false;
+            const urlLabel = document.createElement('label');
+            urlLabel.textContent = 'Image URL';
+            const url = document.createElement('input');
+            url.type = 'text';
+            url.maxLength = 2000;
+            url.placeholder = 'Paste an https:// image link';
+            url.value = image.src || '';
+            url.setAttribute('aria-label', `Image URL for ${labelText}`);
+            urlLabel.appendChild(url);
+
+            const altLabel = document.createElement('label');
+            altLabel.textContent = 'Image description';
+            const alt = document.createElement('input');
+            alt.type = 'text';
+            alt.maxLength = 500;
+            alt.placeholder = 'Describe this image';
+            alt.value = image.alt || '';
+            alt.setAttribute('aria-label', `Image description for ${labelText}`);
+            altLabel.appendChild(alt);
+
+            const visibleLabel = document.createElement('label');
+            const visible = document.createElement('input');
+            visible.type = 'checkbox';
+            visible.checked = image.visible !== false;
+            visibleLabel.append(visible, document.createTextNode(' Show image'));
+
+            const file = document.createElement('input');
+            file.type = 'file';
+            file.accept = 'image/jpeg,image/png,image/webp';
+            file.setAttribute('aria-label', `Upload image for ${labelText}`);
+            const uploadLabel = document.createElement('label');
+            uploadLabel.className = 'image-upload';
+            uploadLabel.textContent = 'Upload image';
+            uploadLabel.appendChild(file);
+            let uploadArea;
+            if (profileImage) {
+                uploadArea = document.createElement('label');
+                uploadArea.className = 'profile-image-dropzone';
+                uploadArea.setAttribute('aria-label', `Choose or drop an image for ${labelText}`);
+                const prompt = document.createElement('span');
+                prompt.className = 'dropzone-prompt';
+                const promptTitle = document.createElement('strong');
+                promptTitle.textContent = 'Choose or drop a profile image';
+                const promptHint = document.createElement('span');
+                promptHint.textContent = 'JPG, PNG, or WebP · up to 5 MB';
+                prompt.append(promptTitle, promptHint);
+                uploadArea.append(preview, prompt, file);
+            }
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.className = 'danger';
+            remove.textContent = 'Remove image';
+            const error = document.createElement('p');
+            error.className = 'image-error';
+            error.setAttribute('role', 'status');
+            error.hidden = true;
+
+            const state = { src: image.src || '', alt: image.alt || '', visible: image.visible !== false };
+            let previewTimer;
+            const publish = () => {
+                state.src = url.value.trim();
+                state.alt = alt.value.trim();
+                state.visible = visible.checked;
+                preview.hidden = !state.src || !state.visible;
+                if (uploadArea) uploadArea.classList.toggle('has-image', !preview.hidden);
+                preview.alt = state.alt;
+                error.hidden = true;
+                clearTimeout(previewTimer);
+                if (state.src) {
+                    preview.hidden = true;
+                    previewTimer = setTimeout(() => {
+                        preview.src = state.src;
+                        preview.hidden = !state.visible;
+                    }, 120);
+                } else {
+                    preview.removeAttribute('src');
+                }
+                if (onChange) onChange({ ...state });
+            };
+            url.addEventListener('input', publish);
+            alt.addEventListener('input', publish);
+            visible.addEventListener('change', publish);
+            preview.addEventListener('error', () => {
+                error.textContent = 'This image could not be loaded. Check the URL or choose another image.';
+                error.hidden = false;
+                if (uploadArea) preview.hidden = true;
+            });
+            if (state.src) preview.src = state.src;
+            const uploadFile = async uploadedFile => {
+                if (!uploadedFile) return;
+                const formData = new FormData();
+                formData.append('image', uploadedFile);
+                try {
+                    const uploaded = await api('/api/page-image', { method: 'POST', body: formData });
+                    url.value = uploaded.src;
+                    publish();
+                    say('Image uploaded. Save the page or box to publish it.');
+                } catch (requestError) {
+                    say(requestError.message, true);
+                }
+            };
+            file.addEventListener('change', () => {
+                const selectedFile = file.files && file.files[0];
+                file.value = '';
+                uploadFile(selectedFile);
+            });
+            if (uploadArea) {
+                uploadArea.addEventListener('dragover', event => {
+                    event.preventDefault();
+                    uploadArea.classList.add('is-dragging');
+                });
+                uploadArea.addEventListener('dragleave', event => {
+                    if (!uploadArea.contains(event.relatedTarget)) uploadArea.classList.remove('is-dragging');
+                });
+                uploadArea.addEventListener('drop', event => {
+                    event.preventDefault();
+                    uploadArea.classList.remove('is-dragging');
+                    const droppedFile = event.dataTransfer && event.dataTransfer.files[0];
+                    if (droppedFile) uploadFile(droppedFile);
+                });
+            }
+            remove.addEventListener('click', () => {
+                url.value = '';
+                alt.value = '';
+                file.value = '';
+                visible.checked = true;
+                publish();
+            });
+            const controls = document.createElement('div');
+            controls.className = 'image-manager-controls';
+            controls.append(urlLabel, altLabel, visibleLabel, ...(profileImage ? [] : [uploadLabel]), remove, error);
+            if (uploadArea) wrap.append(uploadArea, controls);
+            else wrap.append(preview, controls);
+            return { element: wrap, getValue: () => ({ ...state }) };
+        };
+        const makeBoxForm = (box, collections, onSave) => {
+            const form = document.createElement('form');
+            form.className = 'box-form';
+            if (box) form.dataset.boxId = box.id;
+            if (!box && collections) {
+                const label = document.createElement('label');
+                label.className = 'wide';
+                label.textContent = 'Add box to';
+                const select = document.createElement('select');
+                select.dataset.boxCollection = 'true';
+                collections.forEach(collection => {
+                    const option = document.createElement('option');
+                    option.value = collection.id;
+                    option.textContent = collection.label;
+                    select.appendChild(option);
+                });
+                label.appendChild(select);
+                form.appendChild(label);
+            }
+            const titleInput = appendBoxField(form, 'title', 'Box heading', box && box.title);
+            titleInput.required = true;
+            const selectedCollection = box
+                ? collections.find(collection => collection.id === box.collection)
+                : collections && collections[0];
+            const meta = selectedCollection && selectedCollection.kind === 'gallery';
+            const isLogo = selectedCollection && selectedCollection.kind === 'logo';
+            const optionalFields = [];
+            if (!meta) {
+                const metaInput = appendBoxField(form, 'meta', 'Subtitle, date, or role', box && box.meta);
+                optionalFields.push(metaInput.parentElement);
+                optionalFields.push(appendBoxField(form, 'body', 'Description', box && box.body, { multiline: true, wide: true }).parentElement);
+                optionalFields.push(appendBoxField(form, 'linkText', 'Button text (optional)', box && box.linkText).parentElement);
+                optionalFields.push(appendBoxField(form, 'href', 'Button link (optional)', box && box.href).parentElement);
+            }
+            const updateBoxFields = () => {
+                const logoCollection = form.querySelector('[data-box-collection]');
+                const logoSelected = logoCollection
+                    ? collections.find(collection => collection.id === logoCollection.value)?.kind === 'logo'
+                    : isLogo;
+                const gallerySelected = logoCollection
+                    ? collections.find(collection => collection.id === logoCollection.value)?.kind === 'gallery'
+                    : meta;
+                titleInput.parentElement.firstChild.textContent = logoSelected ? 'Logo label' : 'Box heading';
+                optionalFields.forEach(field => { field.hidden = logoSelected || gallerySelected; });
+            };
+            const collectionSelect = form.querySelector('[data-box-collection]');
+            if (collectionSelect) collectionSelect.addEventListener('change', updateBoxFields);
+            updateBoxFields();
+
+            const imageManager = makeImageManager({
+                src: box && box.imageSrc || '',
+                alt: box && box.imageAlt || '',
+                visible: !box || box.imageVisible !== false
+            }, 'content box', image => {
+                form.dataset.imageSrc = image.src;
+                form.dataset.imageAlt = image.alt;
+                form.dataset.imageVisible = String(image.visible);
+            });
+            imageManager.element.classList.add('wide');
+            form.imageManager = imageManager;
+            form.appendChild(imageManager.element);
+
+            const actions = document.createElement('div');
+            actions.className = 'box-actions wide';
+            const save = document.createElement('button');
+            save.type = 'submit';
+            save.textContent = box ? 'Save box' : 'Add box';
+            actions.appendChild(save);
+            form.appendChild(actions);
+            form.addEventListener('submit', onSave);
+            return form;
+        };
+        const makeManagedButtonForm = (button, onSave, submitText, includePlacement) => {
+            const form = document.createElement('form');
+            form.className = 'box-form';
+            [
+                ['label', 'Button label', button && button.label],
+                ['href', 'Button link', button && button.href]
+            ].forEach(([key, title, value]) => {
+                const label = document.createElement('label');
+                label.textContent = title;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.maxLength = key === 'label' ? 50 : 2000;
+                input.required = true;
+                input.value = value || '';
+                input.dataset.managedButtonField = key;
+                label.appendChild(input);
+                form.appendChild(label);
+            });
+            if (includePlacement) {
+                const placementLabel = document.createElement('label');
+                placementLabel.textContent = 'Show in';
+                const placement = document.createElement('select');
+                placement.dataset.managedButtonField = 'placement';
+                [['main', 'Main navigation'], ['more', 'More menu']].forEach(([value, title]) => {
+                    const option = document.createElement('option');
+                    option.value = value;
+                    option.textContent = title;
+                    placement.appendChild(option);
+                });
+                placement.value = button && button.placement || 'main';
+                placementLabel.appendChild(placement);
+                form.appendChild(placementLabel);
+            }
+            const actions = document.createElement('div');
+            actions.className = 'box-actions wide';
+            const save = document.createElement('button');
+            save.type = 'submit';
+            save.textContent = submitText;
+            actions.appendChild(save);
+            form.appendChild(actions);
+            form.addEventListener('submit', onSave);
+            return form;
+        };
+        const readManagedButtonForm = form => {
+            const result = {};
+            form.querySelectorAll('[data-managed-button-field]').forEach(input => {
+                result[input.dataset.managedButtonField] = input.value;
+            });
+            return result;
+        };
+        const refreshSharedPreview = () => {
+            if ($('#preview').src) $('#preview').contentWindow.location.reload();
+        };
+        const previewDocument = () => $('#preview').contentDocument;
+        const syncPreviewImage = (imageId, image) => {
+            const doc = previewDocument();
+            if (!doc) return;
+            const selector = imageId === 'image:profile-panel'
+                ? '.profile-panel'
+                : imageId === 'image:profile-portrait'
+                    ? '.profile-foreground-image'
+                : imageId.startsWith('image:logo:')
+                    ? `[data-logo-slot="${imageId.slice('image:logo:'.length)}"]`
+                    : imageId.slice('image:'.length);
+            const target = doc.querySelector(selector);
+            if (!target) return;
+            if (target.tagName === 'IMG') {
+                if (!image.src) {
+                    target.removeAttribute('src');
+                    target.hidden = true;
+                } else {
+                    target.src = image.src;
+                    target.hidden = !image.visible;
+                }
+                target.alt = image.alt;
+                return;
+            }
+            let preview = target.querySelector(':scope > .admin-page-image');
+            if (!image.src) {
+                if (preview) preview.remove();
+            } else {
+                if (!preview) {
+                    preview = doc.createElement('img');
+                    preview.className = 'admin-page-image';
+                    target.prepend(preview);
+                }
+                preview.src = image.src;
+                preview.alt = image.alt;
+                preview.hidden = !image.visible;
+            }
+            target.classList.toggle('has-admin-image', Boolean(image.src && image.visible));
+            if (target.classList.contains('logo-marquee-slot')) {
+                target.classList.toggle('has-admin-logo', Boolean(image.src && image.visible));
+            }
+        };
+        const syncPreviewValue = (kind, id, value) => {
+            const doc = previewDocument();
+            if (!doc) return;
+            if (kind === 'text') {
+                const match = /^text:(.*):(\d+)$/.exec(id);
+                const node = match && doc.querySelector(match[1])?.childNodes[Number(match[2])];
+                if (node && node.nodeType === Node.TEXT_NODE) node.nodeValue = value;
+            } else if (kind === 'link') {
+                const link = doc.querySelector(id.slice('link:'.length));
+                if (link) link.href = value;
+            } else if (kind === 'metadata') {
+                if (id === 'title') doc.title = value;
+                else {
+                    const description = doc.querySelector('meta[name="description"]');
+                    if (description) description.content = value;
+                }
+            }
+        };
+        const loadManagedButtons = async type => {
+            const buttons = await api(`/api/${type}-buttons`);
+            renderManagedButtons(type, buttons);
+        };
+        const renderManagedButtons = (type, buttons) => {
+            const isHeader = type === 'header';
+            const container = isHeader ? headerEditor : footerEditor;
+            const location = isHeader ? 'header' : 'footer';
+            const section = fieldCard(`${isHeader ? 'Header' : 'Footer'} buttons`);
+            const hint = document.createElement('p');
+            hint.className = 'hint';
+            hint.textContent = isHeader
+                ? 'Manage the navigation links shown across every page. Choose the main navigation or the More menu.'
+                : 'Manage the shared buttons shown at the bottom of every page. Saving a button updates every page footer.';
+            section.appendChild(hint);
+            section.appendChild(makeManagedButtonForm(null, async event => {
+                event.preventDefault();
+                try {
+                    await api(`/api/${type}-buttons`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(readManagedButtonForm(event.currentTarget))
+                    });
+                    say(`${isHeader ? 'Header' : 'Footer'} button added.`);
+                    await loadManagedButtons(type);
+                    refreshSharedPreview();
+                } catch (error) {
+                    say(error.message, true);
+                }
+            }, `Add ${location} button`, isHeader));
+            buttons.forEach(button => {
+                const row = document.createElement('div');
+                row.className = 'box-row';
+                const rowHead = document.createElement('div');
+                rowHead.className = 'box-row-head';
+                const title = document.createElement('strong');
+                title.textContent = button.label;
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'danger';
+                remove.textContent = 'Remove';
+                remove.addEventListener('click', async () => {
+                    if (!confirm(`Remove "${button.label}" from the ${location} on every page?`)) return;
+                    try {
+                        await api(`/api/${type}-buttons/${encodeURIComponent(button.id)}`, { method: 'DELETE' });
+                        say(`${isHeader ? 'Header' : 'Footer'} button removed.`);
+                        await loadManagedButtons(type);
+                        refreshSharedPreview();
+                    } catch (error) {
+                        say(error.message, true);
+                    }
+                });
+                rowHead.append(title, remove);
+                row.appendChild(rowHead);
+                row.appendChild(makeManagedButtonForm(button, async event => {
+                    event.preventDefault();
+                    try {
+                        await api(`/api/${type}-buttons/${encodeURIComponent(button.id)}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(readManagedButtonForm(event.currentTarget))
+                        });
+                        say(`${isHeader ? 'Header' : 'Footer'} button updated.`);
+                        await loadManagedButtons(type);
+                        refreshSharedPreview();
+                    } catch (error) {
+                        say(error.message, true);
+                    }
+                }, 'Save button', isHeader));
+                section.appendChild(row);
+            });
+            container.replaceChildren(section);
+        };
+        let blogPosts = [];
+        let activeBlogPostId = null;
+        const blogCategories = [
+            'Cybersecurity', 'Artificial Intelligence', 'Technology Policy',
+            'Digital Transformation', 'Leadership', 'Other'
+        ];
+        const loadBlogPosts = async () => {
+            blogPosts = await api('/api/blog-posts');
+            renderBlogManager();
+        };
+        const readBlogForm = status => {
+            const values = {};
+            blogEditor.querySelectorAll('[data-blog-field]').forEach(input => {
+                values[input.dataset.blogField] = input.value.trim();
+            });
+            values.category = values.category === 'Other' ? values.customCategory : values.category;
+            delete values.customCategory;
+            values.content = blogEditor.querySelector('[data-blog-content]').innerHTML;
+            values.status = status;
+            return values;
+        };
+        const renderBlogManager = () => {
+            blogEditor.replaceChildren();
+            const section = fieldCard('Blog writing interface');
+            const hint = document.createElement('p');
+            hint.className = 'hint';
+            hint.textContent = 'Write, preview, and publish posts. Drafts are stored privately in the database; published posts appear on the public Blog page.';
+            section.appendChild(hint);
+
+            const listTitle = document.createElement('h3');
+            listTitle.textContent = 'Admin panel · Your blog posts';
+            section.appendChild(listTitle);
+            const list = document.createElement('div');
+            list.className = 'blog-post-list';
+            if (!blogPosts.length) {
+                const empty = document.createElement('p');
+                empty.className = 'hint';
+                empty.textContent = 'No blog posts yet. Start writing below.';
+                list.appendChild(empty);
+            }
+            blogPosts.forEach(post => {
+                const row = document.createElement('div');
+                row.className = 'blog-post-item';
+                const summary = document.createElement('div');
+                const title = document.createElement('strong');
+                title.textContent = post.title;
+                const detail = document.createElement('small');
+                detail.textContent = `${post.category} · ${post.status === 'published' ? 'Published' : 'Draft'} · /blog/${post.slug}`;
+                summary.append(title, detail);
+                const actions = document.createElement('div');
+                actions.className = 'image-actions';
+                const edit = document.createElement('button');
+                edit.type = 'button';
+                edit.className = 'ghost';
+                edit.textContent = 'Edit';
+                edit.addEventListener('click', () => {
+                    activeBlogPostId = post.id;
+                    renderBlogManager();
+                    blogEditor.querySelector('[data-blog-field="title"]').focus();
+                });
+                actions.appendChild(edit);
+                if (post.status === 'published') {
+                    const open = document.createElement('a');
+                    open.className = 'btn ghost';
+                    open.href = `/blog/${encodeURIComponent(post.slug)}`;
+                    open.target = '_blank';
+                    open.rel = 'noopener';
+                    open.textContent = 'View';
+                    actions.appendChild(open);
+                }
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'danger';
+                remove.textContent = 'Delete';
+                remove.addEventListener('click', async () => {
+                    if (!confirm(`Delete "${post.title}" permanently?`)) return;
+                    try {
+                        await api(`/api/blog-posts/${encodeURIComponent(post.id)}`, { method: 'DELETE' });
+                        if (activeBlogPostId === post.id) activeBlogPostId = null;
+                        say('Blog post deleted.');
+                        await loadBlogPosts();
+                        $('#preview').contentWindow.location.reload();
+                    } catch (error) {
+                        say(error.message, true);
+                    }
+                });
+                actions.appendChild(remove);
+                row.append(summary, actions);
+                list.appendChild(row);
+            });
+            section.appendChild(list);
+
+            const activePost = blogPosts.find(post => post.id === activeBlogPostId) || null;
+            const editorTitle = document.createElement('h3');
+            editorTitle.textContent = activePost ? `Edit: ${activePost.title}` : 'Create New Blog';
+            section.appendChild(editorTitle);
+            const formFields = document.createElement('div');
+            formFields.className = 'blog-editor-fields';
+            const addBlogField = (key, labelText, value, options) => {
+                const label = document.createElement('label');
+                if (options && options.wide) label.className = 'wide';
+                label.textContent = labelText;
+                const input = options && options.multiline ? document.createElement('textarea') : document.createElement('input');
+                if (!options || !options.multiline) input.type = 'text';
+                input.value = value || '';
+                input.dataset.blogField = key;
+                if (options && options.required) input.required = true;
+                if (options && options.maxLength) input.maxLength = options.maxLength;
+                label.appendChild(input);
+                formFields.appendChild(label);
+                return input;
+            };
+            const titleInput = addBlogField('title', 'Blog title', activePost && activePost.title, { required: true, maxLength: 200 });
+            const categoryLabel = document.createElement('label');
+            categoryLabel.textContent = 'Blog category';
+            const category = document.createElement('select');
+            category.dataset.blogField = 'category';
+            blogCategories.forEach(value => {
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value === 'Other' ? 'Other / custom category' : value;
+                category.appendChild(option);
+            });
+            const isKnownCategory = blogCategories.slice(0, -1).includes(activePost && activePost.category);
+            category.value = !activePost || isKnownCategory ? activePost && activePost.category || blogCategories[0] : 'Other';
+            categoryLabel.appendChild(category);
+            formFields.appendChild(categoryLabel);
+            const customCategory = document.createElement('input');
+            customCategory.type = 'text';
+            customCategory.dataset.blogField = 'customCategory';
+            customCategory.maxLength = 80;
+            customCategory.placeholder = 'Enter a category';
+            customCategory.value = activePost && !isKnownCategory ? activePost.category : '';
+            customCategory.hidden = category.value !== 'Other';
+            category.addEventListener('change', () => { customCategory.hidden = category.value !== 'Other'; });
+            const customLabel = document.createElement('label');
+            customLabel.textContent = 'Custom category';
+            customLabel.appendChild(customCategory);
+            customLabel.hidden = category.value !== 'Other';
+            category.addEventListener('change', () => { customLabel.hidden = category.value !== 'Other'; });
+            formFields.appendChild(customLabel);
+
+            const slugInput = addBlogField('slug', 'URL slug', activePost && activePost.slug, { required: true, maxLength: 120 });
+            slugInput.placeholder = 'created-from-title';
+            slugInput.dataset.userEdited = activePost ? 'true' : 'false';
+            slugInput.addEventListener('input', () => { slugInput.dataset.userEdited = 'true'; });
+            titleInput.addEventListener('input', () => {
+                if (slugInput.dataset.userEdited !== 'true') {
+                    slugInput.value = titleInput.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+                        .toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 120).replace(/-+$/g, '');
+                }
+            });
+
+            addBlogField('description', 'Short description', activePost && activePost.description, {
+                required: true, maxLength: 500, multiline: true, wide: true
+            });
+            const featuredInput = addBlogField('featuredImage', 'Featured image URL', activePost && activePost.featuredImage, { maxLength: 2000 });
+            featuredInput.placeholder = 'https://example.com/image.jpg or upload below';
+            const featuredRow = document.createElement('div');
+            featuredRow.className = 'blog-editor-fields wide';
+            const featuredPreview = document.createElement('img');
+            featuredPreview.className = 'blog-image-preview';
+            featuredPreview.alt = 'Featured image preview';
+            featuredPreview.hidden = !featuredInput.value;
+            if (featuredInput.value) featuredPreview.src = featuredInput.value;
+            const uploadLabel = document.createElement('label');
+            uploadLabel.textContent = 'Upload featured image (JPG, PNG, WebP; up to 5 MB)';
+            const upload = document.createElement('input');
+            upload.type = 'file';
+            upload.accept = 'image/jpeg,image/png,image/webp';
+            upload.addEventListener('change', async () => {
+                const file = upload.files && upload.files[0];
+                upload.value = '';
+                if (!file) return;
+                const formData = new FormData();
+                formData.append('image', file);
+                try {
+                    const result = await api('/api/page-image', { method: 'POST', body: formData });
+                    featuredInput.value = result.src;
+                    featuredPreview.src = result.src;
+                    featuredPreview.hidden = false;
+                    say('Featured image uploaded. Save the draft or publish to attach it.');
+                } catch (error) {
+                    say(error.message, true);
+                }
+            });
+            uploadLabel.appendChild(upload);
+            featuredInput.addEventListener('input', () => {
+                featuredPreview.src = featuredInput.value;
+                featuredPreview.hidden = !featuredInput.value;
+            });
+            featuredRow.append(featuredPreview, uploadLabel);
+            formFields.appendChild(featuredRow);
+            addBlogField('seoTitle', 'SEO title', activePost && activePost.seoTitle, { maxLength: 200 });
+            addBlogField('seoDescription', 'SEO meta description', activePost && activePost.seoDescription, {
+                maxLength: 320, multiline: true, wide: true
+            });
+            section.appendChild(formFields);
+
+            const contentLabel = document.createElement('label');
+            contentLabel.textContent = 'Blog content · Rich text editor';
+            const toolbar = document.createElement('div');
+            toolbar.className = 'blog-toolbar';
+            const richEditor = document.createElement('div');
+            richEditor.className = 'blog-rich-editor';
+            richEditor.contentEditable = 'true';
+            richEditor.setAttribute('role', 'textbox');
+            richEditor.setAttribute('aria-multiline', 'true');
+            richEditor.setAttribute('aria-label', 'Blog content');
+            richEditor.dataset.blogContent = 'true';
+            richEditor.dataset.placeholder = 'Write your blog content here…';
+            richEditor.innerHTML = activePost && activePost.content || '';
+            const tools = [
+                { label: 'B', title: 'Bold', command: 'bold' },
+                { label: 'I', title: 'Italic', command: 'italic' },
+                { label: 'U', title: 'Underline', command: 'underline' },
+                { label: 'H2', title: 'Heading 2', command: 'formatBlock', value: 'h2' },
+                { label: 'H3', title: 'Heading 3', command: 'formatBlock', value: 'h3' },
+                { label: '• List', title: 'Bulleted list', command: 'insertUnorderedList' },
+                { label: '1. List', title: 'Numbered list', command: 'insertOrderedList' },
+                { label: 'Quote', title: 'Block quote', command: 'formatBlock', value: 'blockquote' }
+            ];
+            tools.forEach(tool => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'ghost';
+                button.textContent = tool.label;
+                button.title = tool.title;
+                button.addEventListener('mousedown', event => event.preventDefault());
+                button.addEventListener('click', () => {
+                    richEditor.focus();
+                    document.execCommand(tool.command, false, tool.value || null);
+                });
+                toolbar.appendChild(button);
+            });
+            const addRichAction = (label, title, action) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'ghost';
+                button.textContent = label;
+                button.title = title;
+                button.addEventListener('mousedown', event => event.preventDefault());
+                button.addEventListener('click', () => { richEditor.focus(); action(); });
+                toolbar.appendChild(button);
+            };
+            addRichAction('Link', 'Insert link', () => {
+                const href = prompt('Enter a link URL (https://, mailto:, tel:, or site-relative):');
+                if (href) document.execCommand('createLink', false, href);
+            });
+            addRichAction('Image', 'Insert image from URL', () => {
+                const src = prompt('Enter an image URL (HTTP(S) or uploaded /uploads/ image):');
+                if (src) document.execCommand('insertImage', false, src);
+            });
+            addRichAction('Code', 'Insert code block', () => {
+                document.execCommand('insertHTML', false, '<pre><code>Write code here</code></pre><p><br></p>');
+            });
+            addRichAction('Clear', 'Remove formatting', () => document.execCommand('removeFormat', false, null));
+            contentLabel.append(toolbar, richEditor);
+            section.appendChild(contentLabel);
+            const actions = document.createElement('div');
+            actions.className = 'blog-actions';
+            const newPost = document.createElement('button');
+            newPost.type = 'button';
+            newPost.className = 'ghost';
+            newPost.textContent = 'New post';
+            newPost.addEventListener('click', () => { activeBlogPostId = null; renderBlogManager(); });
+            const saveDraft = document.createElement('button');
+            saveDraft.type = 'button';
+            saveDraft.className = 'ghost';
+            saveDraft.textContent = 'Save Draft';
+            saveDraft.addEventListener('click', () => saveBlogPost('draft'));
+            const publish = document.createElement('button');
+            publish.type = 'button';
+            publish.textContent = 'Publish Blog';
+            publish.addEventListener('click', () => saveBlogPost('published'));
+            const preview = document.createElement('button');
+            preview.type = 'button';
+            preview.className = 'ghost';
+            preview.textContent = 'Preview';
+            preview.addEventListener('click', previewBlogPost);
+            actions.append(newPost, saveDraft, publish, preview);
+            section.appendChild(actions);
+            const postPreview = document.createElement('iframe');
+            postPreview.className = 'blog-post-preview';
+            postPreview.title = 'Blog post preview';
+            postPreview.setAttribute('sandbox', '');
+            postPreview.hidden = true;
+            section.appendChild(postPreview);
+            blogEditor.appendChild(section);
+        };
+        const saveBlogPost = async status => {
+            const payload = readBlogForm(status);
+            if (payload.category === 'Other') {
+                say('Enter a custom category.', true);
+                return;
+            }
+            if (!payload.title || !payload.category || !payload.description || !payload.content.trim()) {
+                say('Enter a title, category, short description, and blog content before saving.', true);
+                return;
+            }
+            try {
+                const result = activeBlogPostId
+                    ? await api(`/api/blog-posts/${encodeURIComponent(activeBlogPostId)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    })
+                    : await api('/api/blog-posts', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                activeBlogPostId = result.post.id;
+                say(status === 'published' ? 'Blog published to the public site.' : 'Draft saved to the database.');
+                await loadBlogPosts();
+                $('#preview').contentWindow.location.reload();
+            } catch (error) {
+                say(error.message, true);
+            }
+        };
+        const previewBlogPost = async () => {
+            try {
+                const result = await api('/api/blog-posts/preview', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(readBlogForm('draft'))
+                });
+                const preview = blogEditor.querySelector('.blog-post-preview');
+                preview.srcdoc = result.html;
+                preview.hidden = false;
+                preview.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } catch (error) {
+                say(error.message, true);
+            }
+        };
+        let externalBlogLinks = [];
+        let activeExternalBlogLinkId = null;
+        const loadExternalBlogLinks = async () => {
+            externalBlogLinks = await api('/api/external-blog-links');
+            renderExternalBlogManager();
+        };
+        const renderExternalBlogManager = () => {
+            externalBlogEditor.replaceChildren();
+            const section = fieldCard('External blog links');
+            const hint = document.createElement('p');
+            hint.className = 'hint';
+            hint.textContent = 'Add articles hosted on other websites. Saving a link makes its card appear on the public Blog page.';
+            section.appendChild(hint);
+
+            const list = document.createElement('div');
+            list.className = 'blog-post-list';
+            if (!externalBlogLinks.length) {
+                const empty = document.createElement('p');
+                empty.className = 'hint';
+                empty.textContent = 'No external links yet. Add one below.';
+                list.appendChild(empty);
+            }
+            externalBlogLinks.forEach(link => {
+                const row = document.createElement('div');
+                row.className = 'blog-post-item';
+                const summary = document.createElement('div');
+                const title = document.createElement('strong');
+                title.textContent = link.title;
+                const url = document.createElement('a');
+                url.className = 'external-link-url';
+                url.href = link.sourceUrl;
+                url.target = '_blank';
+                url.rel = 'noopener noreferrer';
+                url.textContent = link.sourceUrl;
+                summary.append(title, url);
+                const actions = document.createElement('div');
+                actions.className = 'image-actions';
+                const edit = document.createElement('button');
+                edit.type = 'button';
+                edit.className = 'ghost';
+                edit.textContent = 'Edit';
+                edit.addEventListener('click', () => {
+                    activeExternalBlogLinkId = link.id;
+                    renderExternalBlogManager();
+                });
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'danger';
+                remove.textContent = 'Delete';
+                remove.addEventListener('click', async () => {
+                    if (!confirm(`Remove "${link.title}" from the public Blog page?`)) return;
+                    try {
+                        await api(`/api/external-blog-links/${encodeURIComponent(link.id)}`, { method: 'DELETE' });
+                        if (activeExternalBlogLinkId === link.id) activeExternalBlogLinkId = null;
+                        say('External blog link removed.');
+                        await loadExternalBlogLinks();
+                        $('#preview').contentWindow.location.reload();
+                    } catch (error) {
+                        say(error.message, true);
+                    }
+                });
+                actions.append(edit, remove);
+                row.append(summary, actions);
+                list.appendChild(row);
+            });
+            section.appendChild(list);
+
+            const activeLink = externalBlogLinks.find(link => link.id === activeExternalBlogLinkId) || null;
+            const formTitle = document.createElement('h3');
+            formTitle.textContent = activeLink ? `Edit: ${activeLink.title}` : 'Add an external article';
+            section.appendChild(formTitle);
+            const form = document.createElement('form');
+            const fields = document.createElement('div');
+            fields.className = 'blog-editor-fields';
+            const addField = (key, labelText, value, options) => {
+                const label = document.createElement('label');
+                if (options && options.wide) label.className = 'wide';
+                label.textContent = labelText;
+                const input = options && options.multiline ? document.createElement('textarea') : document.createElement('input');
+                if (!options || !options.multiline) input.type = 'text';
+                input.value = value || '';
+                input.dataset.externalLinkField = key;
+                if (options && options.required) input.required = true;
+                if (options && options.maxLength) input.maxLength = options.maxLength;
+                label.appendChild(input);
+                fields.appendChild(label);
+                return input;
+            };
+            const urlInput = addField('sourceUrl', 'Article URL', activeLink && activeLink.sourceUrl, {
+                required: true, maxLength: 2000, wide: true
+            });
+            urlInput.type = 'url';
+            urlInput.placeholder = 'https://example.com/article';
+            addField('title', 'Card title (optional)', activeLink && activeLink.title, { maxLength: 200 });
+            addField('category', 'Category (optional)', activeLink && activeLink.category, { maxLength: 80 });
+            addField('description', 'Short description (optional)', activeLink && activeLink.description, {
+                maxLength: 500, multiline: true, wide: true
+            });
+            const imageInput = addField('featuredImage', 'Cover image URL (optional)', activeLink && activeLink.featuredImage, {
+                maxLength: 2000, wide: true
+            });
+            imageInput.type = 'url';
+            imageInput.placeholder = 'https://example.com/image.jpg or upload below';
+            const imageRow = document.createElement('div');
+            imageRow.className = 'blog-editor-fields wide';
+            const imagePreview = document.createElement('img');
+            imagePreview.className = 'blog-image-preview';
+            imagePreview.alt = 'External article cover preview';
+            imagePreview.hidden = !imageInput.value;
+            if (imageInput.value) imagePreview.src = imageInput.value;
+            const uploadLabel = document.createElement('label');
+            uploadLabel.textContent = 'Upload cover image (JPG, PNG, WebP; up to 5 MB)';
+            const upload = document.createElement('input');
+            upload.type = 'file';
+            upload.accept = 'image/jpeg,image/png,image/webp';
+            upload.addEventListener('change', async () => {
+                const file = upload.files && upload.files[0];
+                upload.value = '';
+                if (!file) return;
+                const formData = new FormData();
+                formData.append('image', file);
+                try {
+                    const result = await api('/api/page-image', { method: 'POST', body: formData });
+                    imageInput.value = result.src;
+                    imagePreview.src = result.src;
+                    imagePreview.hidden = false;
+                    say('Cover image uploaded. Save the external link to attach it.');
+                } catch (error) {
+                    say(error.message, true);
+                }
+            });
+            uploadLabel.appendChild(upload);
+            imageInput.addEventListener('input', () => {
+                imagePreview.src = imageInput.value;
+                imagePreview.hidden = !imageInput.value;
+            });
+            imageRow.append(imagePreview, uploadLabel);
+            fields.appendChild(imageRow);
+            form.appendChild(fields);
+            const actions = document.createElement('div');
+            actions.className = 'blog-actions';
+            const save = document.createElement('button');
+            save.type = 'submit';
+            save.textContent = activeLink ? 'Save external link' : 'Add external link';
+            const newLink = document.createElement('button');
+            newLink.type = 'button';
+            newLink.className = 'ghost';
+            newLink.textContent = 'New link';
+            newLink.addEventListener('click', () => {
+                activeExternalBlogLinkId = null;
+                renderExternalBlogManager();
+            });
+            actions.append(save, newLink);
+            form.appendChild(actions);
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                const payload = {};
+                form.querySelectorAll('[data-external-link-field]').forEach(input => {
+                    payload[input.dataset.externalLinkField] = input.value.trim();
+                });
+                try {
+                    const result = activeExternalBlogLinkId
+                        ? await api(`/api/external-blog-links/${encodeURIComponent(activeExternalBlogLinkId)}`, {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        })
+                        : await api('/api/external-blog-links', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    activeExternalBlogLinkId = result.link.id;
+                    say('External article link saved and added to the public Blog page.');
+                    await loadExternalBlogLinks();
+                    $('#preview').contentWindow.location.reload();
+                } catch (error) {
+                    say(error.message, true);
+                }
+            });
+            section.appendChild(form);
+            externalBlogEditor.appendChild(section);
+        };
+        const renderEditor = data => {
+            editor.replaceChildren();
+            pageData = data;
+            blogEditor.hidden = data.key !== 'blog';
+            externalBlogEditor.hidden = data.key !== 'blog';
+            $('#savePage').disabled = false;
+            const detailsSection = fieldCard('Page details');
+            [
+                ['title', 'Browser tab title'],
+                ['description', 'Search description']
+            ].forEach(([key, title]) => {
+                const row = document.createElement('div');
+                row.className = 'field-card';
+                row.dataset.search = `${title} ${data.metadata[key]}`.toLowerCase();
+                const label = document.createElement('label');
+                label.textContent = title;
+                const input = key === 'description' ? document.createElement('textarea') : document.createElement('input');
+                if (key === 'title') input.type = 'text';
+                input.value = data.metadata[key];
+                input.dataset.metadataKey = key;
+                input.addEventListener('input', () => syncPreviewValue('metadata', key, input.value));
+                label.appendChild(input);
+                row.appendChild(label);
+                detailsSection.appendChild(row);
+            });
+            editor.appendChild(detailsSection);
+
+            const textSection = fieldCard('Text and headings');
+            data.texts.forEach(field => {
+                const row = document.createElement('div');
+                row.className = 'field-card';
+                row.dataset.search = `${field.label} ${field.value}`.toLowerCase();
+                const label = document.createElement('label');
+                label.textContent = field.label;
+                const input = document.createElement('textarea');
+                input.value = field.value;
+                input.dataset.fieldId = field.id;
+                input.addEventListener('input', () => syncPreviewValue('text', field.id, input.value));
+                label.appendChild(input);
+                row.appendChild(label);
+                textSection.appendChild(row);
+            });
+            editor.appendChild(textSection);
+
+            const linkSection = fieldCard('Links');
+            data.links.forEach(field => {
+                const row = document.createElement('div');
+                row.className = 'field-card';
+                row.dataset.search = `${field.label} ${field.href}`.toLowerCase();
+                const label = document.createElement('label');
+                label.textContent = field.label;
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = field.href;
+                input.dataset.linkId = field.id;
+                input.addEventListener('input', () => syncPreviewValue('link', field.id, input.value));
+                label.appendChild(input);
+                row.appendChild(label);
+                linkSection.appendChild(row);
+            });
+            editor.appendChild(linkSection);
+
+            const renderImageFields = (section, fields) => fields.forEach(field => {
+                const row = document.createElement('div');
+                row.className = 'field-card';
+                row.dataset.search = `${field.label} ${field.alt}`.toLowerCase();
+                row.dataset.imageId = field.id;
+                const label = document.createElement('p');
+                label.className = 'field-label';
+                label.textContent = field.label;
+                row.appendChild(label);
+
+                const layout = makeImageManager(field, field.label, image => {
+                    row.dataset.src = image.src;
+                    row.dataset.alt = image.alt;
+                    row.dataset.visible = String(image.visible);
+                    syncPreviewImage(field.id, image);
+                }, { profileImage: field.id === 'image:profile-portrait' });
+                row.imageManager = layout;
+                row.appendChild(layout.element);
+                section.appendChild(row);
+            });
+
+            const logoFields = data.key === 'home'
+                ? data.images.filter(field => field.id.startsWith('image:logo:'))
+                : [];
+            if (data.key === 'home') {
+                const logoSection = fieldCard(`Logo uploads (${logoFields.length})`);
+                const logoHint = document.createElement('p');
+                logoHint.className = 'hint';
+                logoHint.textContent = 'Upload images for the seven Home logo slots here. To add more logos, choose “Home · Logo carousel” in Content boxes below.';
+                logoSection.appendChild(logoHint);
+                renderImageFields(logoSection, logoFields);
+                editor.appendChild(logoSection);
+            }
+
+            const imageSection = fieldCard(data.key === 'home' ? 'Other images' : 'Images');
+            renderImageFields(imageSection, data.key === 'home'
+                ? data.images.filter(field => !field.id.startsWith('image:logo:'))
+                : data.images);
+            editor.appendChild(imageSection);
+
+            const boxesSection = fieldCard('Content boxes');
+            const boxHint = document.createElement('p');
+            boxHint.className = 'hint';
+            boxHint.textContent = data.key === 'home'
+                ? 'Add, edit, or remove a box and save it as a draft. Click Publish changes to update the live site. Journey entries are ordered newest first based on the year or year range in the subtitle. Choose “Home · Logo carousel” to add another logo.'
+                : 'Add, edit, or remove a box and save it as a draft. Click Publish changes to update the live site.';
+            boxesSection.appendChild(boxHint);
+            if (data.boxCollections.length) {
+                const addForm = makeBoxForm(null, data.boxCollections, async event => {
+                    event.preventDefault();
+                    const form = event.currentTarget;
+                    const saveButton = form.querySelector('button[type="submit"]');
+                    saveButton.disabled = true;
+                    saveButton.textContent = 'Saving…';
+                    try {
+                        await api(`/api/pages/${encodeURIComponent(currentPage)}/boxes`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(readBoxForm(form))
+                        });
+                        say('Box draft saved.');
+                        await loadPage(currentPage);
+                    } catch (error) {
+                        say(error.message, true);
+                    } finally {
+                        if (saveButton.isConnected) {
+                            saveButton.disabled = false;
+                            saveButton.textContent = 'Add box';
+                        }
+                    }
+                });
+                boxesSection.appendChild(addForm);
+            }
+            data.boxes.forEach(box => {
+                const row = document.createElement('div');
+                row.className = 'box-row';
+                row.dataset.search = `${box.collectionLabel} ${box.title} ${box.body}`.toLowerCase();
+                const rowHead = document.createElement('div');
+                rowHead.className = 'box-row-head';
+                const title = document.createElement('strong');
+                title.textContent = `${box.collectionLabel} · ${box.title || 'Untitled box'}`;
+                rowHead.appendChild(title);
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'danger';
+                remove.textContent = 'Remove';
+                remove.addEventListener('click', async () => {
+                    if (!confirm(`Remove "${box.title || 'this box'}" from ${box.collectionLabel}?`)) return;
+                    remove.disabled = true;
+                    try {
+                        await api(`/api/pages/${encodeURIComponent(currentPage)}/boxes/${encodeURIComponent(box.id)}`, { method: 'DELETE' });
+                        say('Box removal saved as a draft.');
+                        await loadPage(currentPage);
+                    } catch (error) {
+                        say(error.message, true);
+                    } finally {
+                        if (remove.isConnected) remove.disabled = false;
+                    }
+                });
+                rowHead.appendChild(remove);
+                row.appendChild(rowHead);
+                if (box.isNew) {
+                    row.appendChild(makeBoxForm(box, data.boxCollections, async event => {
+                        event.preventDefault();
+                        const form = event.currentTarget;
+                        const saveButton = form.querySelector('button[type="submit"]');
+                        saveButton.disabled = true;
+                        saveButton.textContent = 'Saving…';
+                        try {
+                            await api(`/api/pages/${encodeURIComponent(currentPage)}/boxes/${encodeURIComponent(box.id)}`, {
+                                method: 'PUT',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(readBoxForm(form))
+                            });
+                            say('Box draft saved.');
+                            await loadPage(currentPage);
+                        } catch (error) {
+                            say(error.message, true);
+                        } finally {
+                            if (saveButton.isConnected) {
+                                saveButton.disabled = false;
+                                saveButton.textContent = 'Save box';
+                            }
+                        }
+                    }));
+                }
+                boxesSection.appendChild(row);
+            });
+            editor.appendChild(boxesSection);
+            if (!data.texts.length && !data.links.length && !data.images.length && !data.boxes.length && !data.boxCollections.length) {
+                editor.innerHTML = '<p class="empty">There is no editable content on this page.</p>';
+            }
+            updateFilter();
+        };
+        const updateFilter = () => {
+            const query = $('#search').value.trim().toLowerCase();
+            editor.querySelectorAll('.field-card,.box-row').forEach(row => {
+                row.hidden = query && !row.dataset.search.includes(query);
+            });
+        };
+        const readBoxForm = form => {
+            const result = {};
+            form.querySelectorAll('[data-box-field]').forEach(input => { result[input.dataset.boxField] = input.value; });
+            const collection = form.querySelector('[data-box-collection]');
+            if (collection) result.collection = collection.value;
+            const image = form.imageManager.getValue();
+            result.imageSrc = image.src;
+            result.imageAlt = image.alt;
+            result.imageVisible = image.visible;
+            return result;
+        };
+        const loadPage = async key => {
+            currentPage = key;
+            pageData = null;
+            $('#savePage').disabled = true;
+            say('Loading page…');
+            try {
+                const data = await api(`/api/pages/${encodeURIComponent(key)}`);
+                renderEditor(data);
+                $('#previewTitle').textContent = `${data.label} preview`;
+                $('#preview').src = `${data.route}${data.route.includes('?') ? '&' : '?'}preview=${Date.now()}`;
+                $('#openPage').href = data.route;
+                if (key === 'blog') {
+                    await Promise.all([loadBlogPosts(), loadExternalBlogLinks()]);
+                }
+                say(data.hasBoxDraft
+                    ? 'Box edits are saved as drafts. Click Publish changes to make them live.'
+                    : 'Published content is live immediately when this site is served by the backend.');
+            } catch (error) {
+                say(error.message, true);
+            }
+        };
+        $('#pageSelect').addEventListener('change', event => loadPage(event.target.value));
+        $('#search').addEventListener('input', updateFilter);
+        $('#savePage').addEventListener('click', async () => {
+            if (!pageData || !currentPage) {
+                say('Wait for the selected page to finish loading before publishing.', true);
+                return;
+            }
+            const pageKey = currentPage;
+            const saveButton = $('#savePage');
+            saveButton.disabled = true;
+            saveButton.textContent = 'Publishing…';
+            const texts = {};
+            editor.querySelectorAll('[data-field-id]').forEach(input => { texts[input.dataset.fieldId] = input.value; });
+            const metadata = {};
+            editor.querySelectorAll('[data-metadata-key]').forEach(input => { metadata[input.dataset.metadataKey] = input.value; });
+            const links = {};
+            editor.querySelectorAll('[data-link-id]').forEach(input => { links[input.dataset.linkId] = input.value; });
+            const images = {};
+            editor.querySelectorAll('.image-manager').forEach(layout => {
+                const row = layout.closest('[data-image-id]');
+                if (!row) return;
+                images[row.dataset.imageId] = row.imageManager.getValue();
+            });
+            try {
+                const result = await api(`/api/pages/${encodeURIComponent(pageKey)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ texts, links, images, metadata })
+                });
+                say(result.fileUpdated
+                    ? 'Changes published to the frontend and index.html.'
+                    : 'Changes published.');
+                $('#preview').contentWindow.location.reload();
+                await loadPage(pageKey);
+            } catch (error) {
+                say(error.message, true);
+            } finally {
+                saveButton.textContent = 'Publish changes';
+                saveButton.disabled = !pageData;
+            }
+        });
+        $('#out').addEventListener('click', async () => {
+            try {
+                await api('/api/logout', { method: 'POST' });
+                location.reload();
+            } catch (error) {
+                say(error.message, true);
+            }
+        });
+        (async () => {
+            try {
+                const pages = await api('/api/pages');
+                pages.forEach(page => {
+                    const option = document.createElement('option');
+                    option.value = page.key;
+                    option.textContent = page.label;
+                    $('#pageSelect').appendChild(option);
+                });
+                const buttonErrors = [];
+                for (const type of ['header', 'footer']) {
+                    try {
+                        await loadManagedButtons(type);
+                    } catch (error) {
+                        buttonErrors.push(error.message);
+                    }
+                }
+                await loadPage(pages[0].key);
+                if (buttonErrors.length) say(buttonErrors.join(' '), true);
+            } catch (error) {
+                say(error.message, true);
+            }
+        })();
+    </script>
+</body>
+</html>
