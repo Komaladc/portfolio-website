@@ -385,9 +385,11 @@ body {
     gap: 18px;
 }
 .gallery-item {
+    position: relative;
     min-height: 220px;
     display: flex;
     align-items: flex-end;
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 14px;
     background: #EDF4FF;
@@ -395,7 +397,30 @@ body {
     color: var(--navy);
     cursor: pointer;
 }
-.gallery-item strong { background: rgba(255,255,255,.88); padding: 8px 10px; border-radius: 8px; }
+.admin-page-image {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    margin: 0 0 16px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+.gallery-item > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: cover;
+}
+.certificate-image-slot.has-admin-image .certificate-placeholder { display: none; }
+.certificate-image-slot > .admin-page-image {
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    object-fit: contain;
+}
+.gallery-item strong { position: relative; z-index: 1; background: rgba(255,255,255,.88); padding: 8px 10px; border-radius: 8px; }
 
 .lightbox {
     position: fixed;
