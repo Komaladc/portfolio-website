@@ -3,9 +3,8 @@ services:
     name: komal-portfolio
     runtime: node
     plan: starter
-    rootDir: portfolio-backend
-    buildCommand: npm install
-    startCommand: npm start
+    buildCommand: npm --prefix portfolio-backend install
+    startCommand: npm --prefix portfolio-backend start
     envVars:
       - key: ADMIN_PASSWORD
         sync: false

@@ -9,7 +9,7 @@ The backend serves the portfolio and provides a password-protected editor. The d
 4. Open the site at `http://localhost:3000` and the private dashboard at `http://localhost:3000/admin`.
 
 ## Deploy on Render
-1. In Render, choose **New > Blueprint** and connect this GitHub repository. Render reads the root `render.yaml` to create the Node web service.
+1. In Render, choose **New > Blueprint** and connect this GitHub repository. Render reads the root `render.yaml` to create the Node web service. Keep the service root at the repository root; the portfolio pages and assets are outside `portfolio-backend`.
 2. Set `ADMIN_PASSWORD` to a private password of at least 8 characters when prompted. Render generates `SESSION_SECRET` automatically.
 3. The Blueprint uses a paid Starter web service and a persistent disk so admin edits, blog posts, and uploads survive restarts and deploys.
 4. Test the Render service URL at `/admin`. To use `https://www.komaladhikari.com.np/admin`, add that custom domain to the Render service and update the domain's DNS records to the values Render provides. This routes the website through the backend instead of GitHub Pages.
