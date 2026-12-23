@@ -1146,6 +1146,7 @@ app.use(express.json({ limit: '1mb' }));
 app.get(['/aboutme.html', '/about'], (req, res) => res.type('html').send(renderAbout()));
 app.get(['/','/index.html'], (req, res) => res.type('html').send(renderMain()));
 app.get(['/blog/:slug', '/blog/:slug/index.html'], (req, res, next) => {
+  if (req.params.slug === 'index.html') return next();
   const post = blogPostFromRow(findBlogPostBySlug.get(req.params.slug, 'published'));
   if (!post) return res.sendStatus(404);
   res.type('html').send(renderBlogArticle(post));
